@@ -21,22 +21,44 @@ import static org.junit.Assert.*;
 public class UiNavigationExitTest {
     private final Instrumentation instrumentation=InstrumentationRegistry.getInstrumentation();
 
-    @Test public void homeSearchOpensAndCancels() {
+    @Test public void homeShowsEveryCategoryWithoutSearchOrScrolling() {
         try (ActivityScenario<HeritageHomeActivity> scenario = ActivityScenario.launch(HeritageHomeActivity.class)) {
-            screen(scenario,"مكتبة القدس الجديدة");
-            click("البحث في المكتبة");
-            windowText("بحث مكتبة القدس الجديدة");
-            click("إلغاء");
-            windowText("البحث في المكتبة");
+            screen(scenario, "مكتبة القدس الجديدة");
+            scenario.onActivity(activity -> {
+                ViewGroup root = activity.findViewById(android.R.id.content);
+                android.view.View home = root.getChildAt(0);
+                android.view.accessibility.AccessibilityNodeProvider provider = home.getAccessibilityNodeProvider();
+                AccessibilityNodeInfo homeNode = provider.createAccessibilityNodeInfo(
+                        android.view.accessibility.AccessibilityNodeProvider.HOST_VIEW_ID);
+                assertFalse(homeNode.isScrollable());
+                assertTrue(provider.findAccessibilityNodeInfosByText("البحث في المكتبة", -1).isEmpty());
+                assertTrue(provider.findAccessibilityNodeInfosByText("تصفية النتائج", -1).isEmpty());
+                String[] categories = {"التاريخ", "الفقه وأصوله", "الحديث وعلومه", "القرآن وعلومه",
+                        "الجغرافيا والرحلات", "اللغة والأدب", "العلوم والفنون", "السيرة والتراجم"};
+                for (String category : categories) {
+                    java.util.List<AccessibilityNodeInfo> nodes = provider.findAccessibilityNodeInfosByText(category, -1);
+                    assertEquals(category, 1, nodes.size());
+                    android.graphics.Rect bounds = new android.graphics.Rect();
+                    nodes.get(0).getBoundsInParent(bounds);
+                    assertTrue(category, bounds.height() >= 63 * home.getResources().getDisplayMetrics().density);
+                }
+            });
         }
     }
 
-    @Test public void homeFiltersTabsAndLibraryDestinationsRemainUsable() throws Exception {
+    @Test public void libraryMenuStillOpensSearch() {
+        try (ActivityScenario<HeritageHomeActivity> scenario = ActivityScenario.launch(HeritageHomeActivity.class)) {
+            screen(scenario, "مكتبة القدس الجديدة");
+            click("المكتبة");
+            click("البحث في المصادر");
+            windowText("بحث مكتبة القدس الجديدة");
+            click("إلغاء");
+            screen(scenario, "مكتبة القدس الجديدة");
+        }
+    }
+
+    @Test public void tabsAndLibraryDestinationsRemainUsable() throws Exception {
         try(ActivityScenario<HeritageHomeActivity> scenario=ActivityScenario.launch(HeritageHomeActivity.class)) {
-            screen(scenario,"مكتبة القدس الجديدة");
-            click("تصفية النتائج");
-            screen(scenario,"تصفية النتائج");
-            instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
             screen(scenario,"مكتبة القدس الجديدة");
             click("المفضلة");screen(scenario,"المفضلة");capture("favorites");
             click("المصادر");screen(scenario,"المصادر");capture("sources");

@@ -360,36 +360,35 @@ public class HeritageHomeActivity extends Activity {
             float w = getWidth(), y = contentTop();
             float side = dp(16), gap = dp(8);
             accessibilityTitle = "مكتبة القدس الجديدة";
-            float headerHeight = Math.max(dp(136), Math.min(dp(235), w / 2.7f));
+            int columns = w >= dp(640) && w > getHeight() ? 8 : 4;
+            int rows = 8 / columns;
+            float cellW = (w - 2 * side - (columns - 1) * gap) / columns;
+            float cellH = Math.max(dp(76), Math.min(dp(112), cellW + dp(10)));
+            float headerHeight = Math.max(dp(104), Math.min(dp(170), w / 3f));
+            float heroHeight = Math.max(dp(96), Math.min(dp(155), (w - 2 * side) / 3.1f));
+
+            // Reserve space above the fixed navigation for every category and the rarities link.
+            float available = scrollBottom() - y - dp(90) - (rows - 1) * gap;
+            float preferred = headerHeight + heroHeight + rows * cellH;
+            float minimum = dp(83 + 77 + rows * 63);
+            float scale = Math.max(0, Math.min(1, (available - minimum) / (preferred - minimum)));
+            headerHeight = dp(83) + (headerHeight - dp(83)) * scale;
+            heroHeight = dp(77) + (heroHeight - dp(77)) * scale;
+            cellH = dp(63) + (cellH - dp(63)) * scale;
+
             drawHeader(c, y, headerHeight);
-            y += headerHeight + dp(9);
-
-            RectF search = new RectF(side, y, w - side, y + dp(46));
-            RectF filter = new RectF(search.right - dp(46), y, search.right, search.bottom);
-            rounded(c, search, HeritagePalette.DEEP, gold, 22);
-            rounded(c, filter, panel, line, 22);
-            uiIcons.draw(c, R.drawable.ic_search, search.left + dp(23), search.centerY(), dp(26));
-            uiIcons.draw(c, R.drawable.ic_ui_filter, filter.centerX(), filter.centerY(), dp(25));
-            String hint = "ابحث عن كتاب، مؤلف، موضوع…";
-            text(c, hint, filter.left - dp(9), search.centerY() + dp(5),
-                    fitTextSizePx(hint, search.width() - dp(100), 14, 10, false), muted, Paint.Align.RIGHT, false);
-            hits.add(new Hit(new RectF(search.left, search.top, filter.left, search.bottom),
-                    "البحث في المكتبة", () -> showSearchDialog()));
-            hits.add(new Hit(filter, "تصفية النتائج", () -> openFilters(Screen.HOME)));
-            y = search.bottom + dp(12);
-
-            float heroHeight = Math.max(dp(126), Math.min(dp(210), (w - 2 * side) / 2.9f));
+            y += headerHeight + dp(8);
             RectF hero = new RectF(side, y, w - side, y + heroHeight);
             rounded(c, hero, bg, gold, 16);
             RectF heroArt = new RectF(hero);
             heroArt.inset(dp(2), dp(2));
             drawArtwork(c, quranArt, heroArt, dp(14));
             float center = hero.left + hero.width() * .49f;
-            text(c, "القرآن المجوّد", center, hero.top + heroHeight * .29f,
-                    fitTextSizePx("القرآن المجوّد", hero.width() * .39f, 22, 14, true), goldSoft, Paint.Align.CENTER, true);
-            text(c, "تلاوات كبار قرّاء مصر", center, hero.top + heroHeight * .49f,
+            text(c, "القرآن المجوّد", center, hero.top + heroHeight * .28f,
+                    fitTextSizePx("القرآن المجوّد", hero.width() * .39f, 20, 13, true), goldSoft, Paint.Align.CENTER, true);
+            text(c, "تلاوات كبار قرّاء مصر", center, hero.top + heroHeight * .48f,
                     fitTextSizePx("تلاوات كبار قرّاء مصر", hero.width() * .42f, 13, 9, false), HeritagePalette.IVORY, Paint.Align.CENTER, false);
-            RectF listen = new RectF(center - dp(47), hero.bottom - dp(46), center + dp(47), hero.bottom - dp(12));
+            RectF listen = new RectF(center - dp(47), hero.bottom - dp(33), center + dp(47), hero.bottom - dp(6));
             rounded(c, listen, goldSoft, gold, 17);
             text(c, "استمع الآن", listen.centerX(), listen.centerY() + dp(5), dp(12),
                     HeritagePalette.INK, Paint.Align.CENTER, true);
@@ -399,19 +398,16 @@ public class HeritageHomeActivity extends Activity {
                 invalidate();
             }));
 
-            y = hero.bottom + dp(27);
+            y = hero.bottom + dp(22);
             sectionTitle(c, "الأقسام الرئيسية", y);
             drawSectionRule(c, side, w - dp(150), y - dp(5));
-            y += dp(17);
+            y += dp(11);
             String[] categories = {"التاريخ", "الفقه وأصوله", "الحديث وعلومه", "القرآن وعلومه",
                     "الجغرافيا والرحلات", "اللغة والأدب", "العلوم والفنون", "السيرة والتراجم"};
             int[] images = {R.drawable.heritage_cat_history, R.drawable.heritage_cat_law,
                     R.drawable.heritage_cat_hadith, R.drawable.heritage_cat_quran,
                     R.drawable.heritage_cat_geography, R.drawable.heritage_cat_language,
                     R.drawable.heritage_cat_science, R.drawable.heritage_cat_biography};
-            int columns = w >= dp(300) ? 4 : 2;
-            float cellW = (w - 2 * side - (columns - 1) * gap) / columns;
-            float cellH = Math.max(dp(91), Math.min(dp(126), cellW + dp(11)));
             for (int i = 0; i < categories.length; i++) {
                 float left = w - side - cellW - (i % columns) * (cellW + gap);
                 float top = y + (i / columns) * (cellH + gap);
@@ -428,22 +424,26 @@ public class HeritageHomeActivity extends Activity {
                     fetchUnifiedSources(searchQuery);
                 }));
             }
-            int rows = (categories.length + columns - 1) / columns;
-            y += rows * cellH + (rows - 1) * gap + dp(31);
+            y += rows * cellH + (rows - 1) * gap;
+            float cardWidth = (w - 2 * side - 2 * gap) / 3f;
+            float cardHeight = Math.max(dp(121), Math.min(dp(165), cardWidth + dp(25)));
+            boolean showCovers = y + dp(52) + cardHeight <= scrollBottom();
+            if (!showCovers) {
+                RectF rarities = new RectF(side, y + dp(5), w - side, y + dp(48));
+                primaryButton(c, rarities, "نوادر المكتبة");
+                hits.add(new Hit(rarities, "نوادر المكتبة", this::openRarities));
+                homeContentHeight = rarities.bottom;
+                return;
+            }
+            y += dp(28);
             sectionTitle(c, "نوادر المكتبة", y);
             drawSectionRule(c, dp(105), w - dp(124), y - dp(5));
             RectF allRare = new RectF(side, y - dp(22), side + dp(80), y + dp(12));
             rounded(c, allRare, HeritagePalette.DEEP, gold, 15);
             text(c, "عرض الكل", allRare.centerX(), allRare.centerY() + dp(4), dp(10.5f),
                     HeritagePalette.IVORY, Paint.Align.CENTER, true);
-            hits.add(new Hit(allRare, () -> {
-                secondaryScroll = 0;
-                screen = Screen.RARITIES;
-                invalidate();
-            }));
+            hits.add(new Hit(allRare, "عرض كل نوادر المكتبة", this::openRarities));
             y += dp(18);
-            float cardWidth = (w - 2 * side - 2 * gap) / 3f;
-            float cardHeight = Math.max(dp(121), Math.min(dp(165), cardWidth + dp(25)));
             for (int i = 0; i < Math.min(3, rareRecords.size()); i++) {
                 float right = w - side - i * (cardWidth + gap);
                 RectF card = new RectF(right - cardWidth, y, right, y + cardHeight);
@@ -461,7 +461,13 @@ public class HeritageHomeActivity extends Activity {
                         card.left + dp(46), card.top + dp(46));
                 drawFavorite(c, favorite, rare);
             }
-            homeContentHeight = y + cardHeight + dp(12);
+            homeContentHeight = y + cardHeight;
+        }
+
+        private void openRarities() {
+            secondaryScroll = 0;
+            screen = Screen.RARITIES;
+            invalidate();
         }
 
         private void openFilters(Screen origin) {
@@ -1486,7 +1492,7 @@ public class HeritageHomeActivity extends Activity {
             RectF header = new RectF(0, top, w, top + height);
             drawArtwork(c, headerArt, header, 0);
             float center = w * .60f;
-            uiIcons.draw(c, R.drawable.ic_books, center, top + height * .37f, dp(39));
+            uiIcons.draw(c, R.drawable.ic_books, center, top + height * .32f, Math.min(dp(36), height * .30f));
             String title = "مكتبة القدس الجديدة";
             text(c, title, center, top + height * .64f,
                     fitTextSizePx(title, w * .53f, 24, 13, true), goldSoft, Paint.Align.CENTER, true);
