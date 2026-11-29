@@ -1,12 +1,15 @@
 package org.alquds.library;
 
+import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.Instrumentation;
+import android.app.UiAutomation;
 import android.content.Context;
 import android.os.SystemClock;
 import android.os.ParcelFileDescriptor;
 import android.view.KeyEvent;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -111,7 +114,7 @@ public class UiNavigationExitTest {
     private void click(String... labels) {
         long deadline = SystemClock.uptimeMillis() + 15000;
         while (SystemClock.uptimeMillis() < deadline) {
-            AccessibilityNodeInfo root = instrumentation.getUiAutomation().getRootInActiveWindow();
+            AccessibilityNodeInfo root = focusedWindowRoot();
             if (root != null) for (String label : labels) {
                 for (AccessibilityNodeInfo node : root.findAccessibilityNodeInfosByText(label)) {
                     if (!label.contentEquals(node.getText() == null ? "" : node.getText())) continue;
@@ -125,12 +128,30 @@ public class UiNavigationExitTest {
             }
             SystemClock.sleep(50);
         }
-        fail("Missing action: " + java.util.Arrays.toString(labels));
+        AccessibilityNodeInfo root = focusedWindowRoot();
+        fail("Missing action: " + java.util.Arrays.toString(labels) + "; focused window: "
+                + (root == null ? "none" : root.getPackageName() + " " + root.getClassName()));
     }
+    private AccessibilityNodeInfo focusedWindowRoot() {
+        UiAutomation automation = instrumentation.getUiAutomation();
+        AccessibilityServiceInfo info = automation.getServiceInfo();
+        if ((info.flags & AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS) == 0) {
+            info.flags |= AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;
+            automation.setServiceInfo(info);
+        }
+        // Android 7 may keep the dismissed dialog as the last active accessibility window.
+        for (AccessibilityWindowInfo window : automation.getWindows()) {
+            if (!window.isFocused()) continue;
+            AccessibilityNodeInfo root = window.getRoot();
+            if (root != null) return root;
+        }
+        return automation.getRootInActiveWindow();
+    }
+
     private void windowText(String text) {
         long deadline=SystemClock.uptimeMillis()+15000;
         while(SystemClock.uptimeMillis()<deadline) {
-            AccessibilityNodeInfo root=instrumentation.getUiAutomation().getRootInActiveWindow();
+            AccessibilityNodeInfo root=focusedWindowRoot();
             if(root!=null && !root.findAccessibilityNodeInfosByText(text).isEmpty()) return;
             SystemClock.sleep(50);
         }

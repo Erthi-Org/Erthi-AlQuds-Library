@@ -309,7 +309,7 @@ public class HeritageHomeActivity extends Activity {
                 post(() -> {
                     if (!hasWindowFocus()) return;
                     invalidate();
-                    sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
+                    sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED);
                 });
             }
         }

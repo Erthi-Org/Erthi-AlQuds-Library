@@ -1,1 +1,2 @@
 docs/design/*.pdf binary
+gradlew.bat text eol=crlf
