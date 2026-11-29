@@ -44,7 +44,7 @@ jobs:
           disable-animations: true
           script: |
             adb shell rm -f /data/local/tmp/alquds-stage11-light.png /data/local/tmp/alquds-stage11-dark.png
-            adb shell rm -f /data/local/tmp/alquds-local-pdf-page.png
+            adb shell rm -f /data/local/tmp/alquds-local-pdf-page.png /data/local/tmp/alquds-personal-search.png
             adb shell rm -f /data/local/tmp/alquds-restored-home.png
             adb shell rm -f /data/local/tmp/alquds-polished-favorites.png /data/local/tmp/alquds-polished-sources.png /data/local/tmp/alquds-polished-discover.png
             adb shell rm -f /data/local/tmp/alquds-polished-rarities.png
@@ -53,6 +53,7 @@ jobs:
             adb pull /data/local/tmp/alquds-stage11-light.png visual-review/stage11-light.png
             adb pull /data/local/tmp/alquds-stage11-dark.png visual-review/stage11-dark.png
             adb pull /data/local/tmp/alquds-local-pdf-page.png visual-review/local-pdf-page.png
+            adb pull /data/local/tmp/alquds-personal-search.png visual-review/personal-search.png
             adb pull /data/local/tmp/alquds-restored-home.png visual-review/restored-home.png
             adb pull /data/local/tmp/alquds-polished-favorites.png visual-review/polished-favorites.png
             adb pull /data/local/tmp/alquds-polished-sources.png visual-review/polished-sources.png
@@ -74,6 +75,15 @@ jobs:
           name: AlQuds-visual-review-api-${{ matrix.api }}
           path: visual-review/*.png
           if-no-files-found: error
+      - name: Upload Android test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlQuds-device-reports-api-${{ matrix.api }}
+          path: |
+            app/build/outputs/androidTest-results/connected/
+            app/build/reports/androidTests/connected/
+          if-no-files-found: ignore
       - name: Publish test counts to job summary
         if: always()
         run: |

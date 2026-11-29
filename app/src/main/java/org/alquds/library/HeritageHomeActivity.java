@@ -26,6 +26,7 @@ import android.view.ViewConfiguration;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -299,6 +300,21 @@ public class HeritageHomeActivity extends Activity {
             else screen = Screen.HOME;
             invalidate();
             return true;
+        }
+
+        @Override
+        public void onWindowFocusChanged(boolean focused) {
+            super.onWindowFocusChanged(focused);
+            if (focused) {
+                post(() -> {
+                    if (!hasWindowFocus()) return;
+                    invalidate();
+                    AccessibilityEvent event = AccessibilityEvent.obtain(
+                            AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
+                    event.setContentChangeTypes(AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE);
+                    sendAccessibilityEventUnchecked(event);
+                });
+            }
         }
 
         @Override

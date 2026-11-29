@@ -38,6 +38,8 @@ public class ProcessRestartProbe {
         try (LocalPdfStore store = new LocalPdfStore(context())) {
             LocalPdfStore.Document document = store.importPdf(new java.io.ByteArrayInputStream(PdfFixtures.twoPages()), "اختبار استمرار الكتاب.pdf");
             store.savePage(document.id, 1);
+            store.setBookmark(document.id, 0, true);
+            store.setBookmark(document.id, 1, true);
             assertTrue(marker.edit().putString("pdf", document.id).commit());
         }
     }
@@ -52,10 +54,8 @@ public class ProcessRestartProbe {
             try (LocalPdfStore store = new LocalPdfStore(context())) {
                 LocalPdfStore.Document document = store.get(marker.getString("pdf", null));
                 assertEquals(2, document.pages); assertEquals(1, document.lastPage);
-                try (android.os.ParcelFileDescriptor descriptor = android.os.ParcelFileDescriptor.open(store.file(document.id), android.os.ParcelFileDescriptor.MODE_READ_ONLY);
-                     android.graphics.pdf.PdfRenderer renderer = new android.graphics.pdf.PdfRenderer(descriptor)) {
-                    assertEquals(2, renderer.getPageCount());
-                }
+                assertEquals(java.util.Arrays.asList(0, 1), store.bookmarks(document.id));
+                assertEquals(2, IsolatedPdfRenderer.pageCount(context(), store.file(document.id)));
             }
             try (CatalogDatabase database = new CatalogDatabase(context())) {
                 assertEquals(marker.getLong("bookId", -1), database.search("", true).get(0).id);

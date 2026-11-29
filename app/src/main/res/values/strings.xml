@@ -10,4 +10,7 @@
     <string name="pdf_bookmarks_empty">لا توجد علامات لهذا الكتاب.</string>
     <string name="pdf_bookmark_page">صفحة %1$d</string>
     <string name="pdf_bookmark_error">تعذر حفظ العلامة المرجعية. أعد المحاولة.</string>
+    <string name="pdf_shelf_search">ابحث في كتبك على هذا الجهاز</string>
+    <string name="pdf_shelf_no_matches">لا توجد كتب مطابقة.</string>
+    <string name="pdf_shelf_count">الكتب المحلية: %1$d</string>
 </resources>

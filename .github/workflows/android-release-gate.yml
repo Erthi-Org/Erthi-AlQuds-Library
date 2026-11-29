@@ -41,7 +41,7 @@ jobs:
           test -f app/src/main/java/org/alquds/library/MainActivity.java
           grep -q 'android.permission.INTERNET' app/src/main/AndroidManifest.xml
       - name: Build and unit test
-        run: ./gradlew --no-daemon clean testDebugUnitTest assembleDebug assembleDebugAndroidTest
+        run: ./gradlew --no-daemon clean testDebugUnitTest assembleDebug assembleDebugAndroidTest generateDebugSbom
       - name: Run lint
         run: ./gradlew --no-daemon lintDebug
       - name: Generate APK checksum
@@ -55,5 +55,6 @@ jobs:
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/debug/SHA256SUMS
+            app/build/reports/sbom/alquds-debug.cdx.json
           if-no-files-found: error
 

@@ -10,6 +10,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.OpenableColumns;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.WindowInsets;
 import android.widget.Button;
@@ -60,6 +62,10 @@ public final class LocalPdfActivity extends Activity {
     }
 
     private Button button(String label, Runnable action) {
+        return button(content, label, action);
+    }
+
+    private Button button(LinearLayout parent, String label, Runnable action) {
         Button button = new Button(this);
         button.setText(label); button.setAllCaps(false); button.setMinHeight(dp(52));
         button.setTextColor(ink); button.setPadding(dp(16),dp(10),dp(16),dp(10));
@@ -67,7 +73,7 @@ public final class LocalPdfActivity extends Activity {
         button.setBackground(HeritagePalette.button(dark, getResources().getDisplayMetrics().density));
         button.setOnClickListener(view -> { if (!busy) action.run(); });
         LinearLayout.LayoutParams layout=new LinearLayout.LayoutParams(-1,-2);
-        layout.setMargins(0,dp(4),0,dp(5));content.addView(button,layout);
+        layout.setMargins(0,dp(4),0,dp(5));parent.addView(button,layout);
         return button;
     }
 
@@ -115,24 +121,54 @@ public final class LocalPdfActivity extends Activity {
             try { startActivityForResult(intent, PICK_PDF); }
             catch (android.content.ActivityNotFoundException error) { status.setText("لا يوجد منتقي ملفات متاح على الجهاز."); }
         });
+        EditText search = new EditText(this);
+        search.setSingleLine(true);
+        search.setHint(R.string.pdf_shelf_search);
+        HeritagePalette.styleInput(search, dark);
+        search.setEnabled(false);
+        content.addView(search, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout books = new LinearLayout(this);
+        books.setOrientation(LinearLayout.VERTICAL);
+        content.addView(books);
         status.setText(message.isEmpty() ? "جارٍ تحميل كتبك…" : message);
         worker.execute(() -> {
             try {
                 List<LocalPdfStore.Document> documents = store.list();
                 handler.post(() -> {
                     if (isDestroyed() || request != generation) return;
-                    status.setText(message.isEmpty() ? documents.isEmpty() ? "لم تضف كتبًا بعد." : "الكتب المحلية: " + documents.size() : message);
-                    for (LocalPdfStore.Document document : documents) {
-                        button(document.title + " — " + document.pages + " صفحة", () -> open(document.id, -1));
-                        button("حذف النسخة المحلية: " + document.title, () -> new AndalusianDialog(this)
-                                .setTitle("حذف النسخة المحلية؟")
-                                .setMessage("سيُحذف الملف وموضع القراءة من التطبيق. يبقى ملفك الأصلي لدى مصدره.")
-                                .setNegativeButton("إلغاء", null)
-                                .setPositiveButton("حذف", (dialog, which) -> delete(document.id)).show());
-                    }
+                    displayShelf(books, documents, "", message);
+                    search.setEnabled(!documents.isEmpty());
+                    search.addTextChangedListener(new TextWatcher() {
+                        @Override public void beforeTextChanged(CharSequence text, int start, int count, int after) {}
+                        @Override public void onTextChanged(CharSequence text, int start, int before, int count) {
+                            if (request == generation) displayShelf(books, documents, text.toString(), "");
+                        }
+                        @Override public void afterTextChanged(Editable text) {}
+                    });
                 });
             } catch (RuntimeException error) { failure(request, "تعذر تحميل كتبك. أعد فتح الشاشة."); }
         });
+    }
+
+    private void displayShelf(LinearLayout books, List<LocalPdfStore.Document> documents,
+                              String query, String message) {
+        books.removeAllViews();
+        String normalizedQuery = ArabicSearch.normalize(query);
+        int matched = 0;
+        for (LocalPdfStore.Document document : documents) {
+            if (!normalizedQuery.isEmpty() && !ArabicSearch.normalize(document.title).contains(normalizedQuery)) continue;
+            matched++;
+            button(books, document.title + " — " + document.pages + " صفحة", () -> open(document.id, -1));
+            button(books, "حذف النسخة المحلية: " + document.title, () -> new AndalusianDialog(this)
+                    .setTitle("حذف النسخة المحلية؟")
+                    .setMessage("سيُحذف الملف وموضع القراءة من التطبيق. يبقى ملفك الأصلي لدى مصدره.")
+                    .setNegativeButton("إلغاء", null)
+                    .setPositiveButton("حذف", (dialog, which) -> delete(document.id)).show());
+        }
+        if (!message.isEmpty()) status.setText(message);
+        else if (documents.isEmpty()) status.setText("لم تضف كتبًا بعد.");
+        else if (matched == 0) status.setText(R.string.pdf_shelf_no_matches);
+        else status.setText(getString(R.string.pdf_shelf_count, matched));
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
