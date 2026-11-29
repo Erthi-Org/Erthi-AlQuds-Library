@@ -163,7 +163,7 @@ public class UiNavigationExitTest {
             scenario.onActivity(activity->{
                 ViewGroup root=activity.findViewById(android.R.id.content);
                 CharSequence description=root.getChildAt(0).getContentDescription();
-                found.set(description!=null && description.toString().startsWith(title));
+                found.set(activity.hasWindowFocus() && description!=null && description.toString().startsWith(title));
             });
             if(found.get()) return;
             SystemClock.sleep(50);

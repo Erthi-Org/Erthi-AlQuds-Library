@@ -2,6 +2,7 @@ package org.alquds.library;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
@@ -92,21 +93,36 @@ public class HeritageHomeActivity extends Activity {
 
     private void showHomeMenu(){
         String[] labels={"كتبي وقراءة PDF","الفهرس المحلي","المصادر","عن إرثي","الخروج من التطبيق"};
-        new AndalusianDialog(this).setTitle("مكتبة القدس الجديدة").setItems(labels,(dialog,index)->{
-            if(index==0) startActivity(new Intent(this,LocalPdfActivity.class));
-            else if(index==1) startActivity(new Intent(this,MainActivity.class));
-            else if(index==2){libraryView.screen=Screen.SOURCES;libraryView.invalidate();}
-            else if(index==4) libraryView.post(HeritageHomeActivity.this::confirmExit);
-            else new AndalusianDialog(this).setTitle("إرثي").setMessage("علمٌ نافع، وأثرٌ باقٍ\nمكتبة القدس الجديدة").setPositiveButton("الموقع",(d,w)->openUrl("https://erthi.org")).setNegativeButton("إغلاق",null).show();
-        }).setNegativeButton("إغلاق",null).show();
+        new AndalusianDialog(this).setTitle("مكتبة القدس الجديدة").setItems(labels, (dialog,index) ->
+                afterMenuDismissed(dialog, () -> {
+                    if (index == 0) startActivity(new Intent(this, LocalPdfActivity.class));
+                    else if (index == 1) startActivity(new Intent(this, MainActivity.class));
+                    else if (index == 2) {
+                        libraryView.screen = Screen.SOURCES;
+                        libraryView.invalidate();
+                    } else if (index == 4) confirmExit();
+                    else new AndalusianDialog(this).setTitle("إرثي")
+                            .setMessage("علمٌ نافع، وأثرٌ باقٍ\nمكتبة القدس الجديدة")
+                            .setPositiveButton("الموقع", (ignored, button) -> openUrl("https://erthi.org"))
+                            .setNegativeButton("إغلاق", null).show();
+                })).setNegativeButton("إغلاق",null).show();
     }
 
     private void showLibraryMenu(){
-        new AndalusianDialog(this).setTitle("المكتبة").setItems(new String[]{"كتبي وقراءة PDF","الفهرس المحلي","البحث في المصادر"},(dialog,index)->{
-            if(index==0) startActivity(new Intent(this,LocalPdfActivity.class));
-            else if(index==1) startActivity(new Intent(this,MainActivity.class));
-            else showSearchDialog();
-        }).setNegativeButton("إغلاق",null).show();
+        String[] labels = {"كتبي وقراءة PDF", "الفهرس المحلي", "البحث في المصادر"};
+        new AndalusianDialog(this).setTitle("المكتبة").setItems(labels, (dialog, index) ->
+                afterMenuDismissed(dialog, () -> {
+                    if (index == 0) startActivity(new Intent(this, LocalPdfActivity.class));
+                    else if (index == 1) startActivity(new Intent(this, MainActivity.class));
+                    else showSearchDialog();
+                })).setNegativeButton("إغلاق",null).show();
+    }
+
+    private void afterMenuDismissed(DialogInterface dialog, Runnable destination) {
+        dialog.dismiss();
+        libraryView.post(() -> {
+            if (!isFinishing() && !isDestroyed()) destination.run();
+        });
     }
 
     private void showSearchDialog() {

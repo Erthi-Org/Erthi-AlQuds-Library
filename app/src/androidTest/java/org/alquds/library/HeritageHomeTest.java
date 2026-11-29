@@ -13,6 +13,7 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import java.io.InputStream;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
@@ -35,6 +36,7 @@ public class HeritageHomeTest {
                 byte[] buffer = new byte[1024]; while (output.read(buffer) != -1) { /* Wait for capture. */ }
             }
             scenario.recreate();
+            awaitHomeFocus(scenario);
             scenario.onActivity(activity -> {
                 ViewGroup content = activity.findViewById(android.R.id.content);
                 View home = content.getChildAt(0);
@@ -44,12 +46,23 @@ public class HeritageHomeTest {
             clickDialog("كتبي وقراءة PDF");
             awaitWindowText("كتبي على هذا الجهاز");
             instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
-            instrumentation.waitForIdleSync();
+            awaitHomeFocus(scenario);
             scenario.onActivity(activity -> ((ViewGroup) activity.findViewById(android.R.id.content)).getChildAt(0).performClick());
             clickDialog("الفهرس المحلي");
             awaitWindowText("ابحث في الفهرس");
             instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
         }
+    }
+
+    private static void awaitHomeFocus(ActivityScenario<HeritageHomeActivity> scenario) {
+        long deadline = SystemClock.uptimeMillis() + 15000;
+        AtomicBoolean focused = new AtomicBoolean();
+        while (SystemClock.uptimeMillis() < deadline) {
+            scenario.onActivity(activity -> focused.set(activity.hasWindowFocus()));
+            if (focused.get()) return;
+            SystemClock.sleep(50);
+        }
+        fail("Heritage home did not recover window focus");
     }
 
     private static void clickDialog(String text) {
