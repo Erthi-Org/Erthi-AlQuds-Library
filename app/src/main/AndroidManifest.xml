@@ -9,6 +9,8 @@
         android:icon="@drawable/heritage_emblem"
         android:theme="@style/Theme.AlQudsLibrary"
         android:usesCleartextTraffic="false">
+        <service android:name=".PdfRenderService" android:exported="false"
+            android:isolatedProcess="true" android:process=":pdf" />
         <activity android:name=".LocalPdfActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="false" />
         <activity

@@ -5,8 +5,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.graphics.pdf.PdfRenderer;
-import android.os.ParcelFileDescriptor;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -21,6 +19,7 @@ final class LocalPdfStore extends SQLiteOpenHelper {
     static final long MAX_FILE_BYTES = 64L * 1024 * 1024;
     private static final long MAX_LIBRARY_BYTES = 512L * 1024 * 1024;
     private static final Object FILE_LOCK = new Object();
+    private final Context context;
     private final File directory;
 
     static final class Document {
@@ -34,18 +33,54 @@ final class LocalPdfStore extends SQLiteOpenHelper {
     LocalPdfStore(Context context) { this(context, "local-pdfs.db", "local-pdfs"); }
 
     LocalPdfStore(Context context, String databaseName, String folder) {
-        super(context, databaseName, null, 1);
+        super(context, databaseName, null, 2);
+        this.context = context.getApplicationContext();
         directory = new File(context.getNoBackupFilesDir(), folder);
+    }
+
+    @Override public void onConfigure(SQLiteDatabase db) {
+        db.setForeignKeyConstraintsEnabled(true);
     }
 
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE documents(id TEXT PRIMARY KEY,title TEXT NOT NULL,"
                 + "pages INTEGER NOT NULL CHECK(pages>0),last_page INTEGER NOT NULL DEFAULT 0 "
                 + "CHECK(last_page>=0 AND last_page<pages),created_at INTEGER NOT NULL)");
+        createBookmarks(db);
     }
 
     @Override public void onUpgrade(SQLiteDatabase db, int from, int to) {
+        if (from == 1 && to == 2) {
+            createBookmarks(db);
+            return;
+        }
         throw new IllegalStateException("Unsupported document database upgrade");
+    }
+
+    private void createBookmarks(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE bookmarks(document_id TEXT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,"
+                + "page INTEGER NOT NULL CHECK(page>=0),PRIMARY KEY(document_id,page))");
+    }
+
+    List<Integer> bookmarks(String id) throws IOException {
+        file(id);
+        List<Integer> pages = new ArrayList<>();
+        try (Cursor rows = getReadableDatabase().query("bookmarks", new String[]{"page"},
+                "document_id=?", new String[]{id}, null, null, "page")) {
+            while (rows.moveToNext()) pages.add(rows.getInt(0));
+        }
+        return pages;
+    }
+
+    void setBookmark(String id, int page, boolean saved) throws IOException {
+        Document document = get(id);
+        if (page < 0 || page >= document.pages) throw new IOException("Invalid bookmark page");
+        SQLiteDatabase db = getWritableDatabase();
+        if (!saved) {
+            db.delete("bookmarks", "document_id=? AND page=?", new String[]{id, Integer.toString(page)});
+            return;
+        }
+        db.execSQL("INSERT OR IGNORE INTO bookmarks(document_id,page) VALUES(?,?)", new Object[]{id, page});
     }
 
     File file(String id) throws IOException {
@@ -101,15 +136,7 @@ final class LocalPdfStore extends SQLiteOpenHelper {
             boolean committed = false;
             try {
                 copyBounded(input, pending, available);
-                int pages;
-                try (ParcelFileDescriptor descriptor = ParcelFileDescriptor.open(pending, ParcelFileDescriptor.MODE_READ_ONLY);
-                     PdfRenderer renderer = new PdfRenderer(descriptor)) {
-                    pages = renderer.getPageCount();
-                    if (pages < 1 || pages > 10000) throw new IOException("Unsupported page count");
-                    try (PdfRenderer.Page ignored = renderer.openPage(0)) { /* Validate a readable first page. */ }
-                } catch (SecurityException | IllegalArgumentException error) {
-                    throw new IOException("Unreadable or protected PDF", error);
-                }
+                int pages = IsolatedPdfRenderer.pageCount(context, pending);
                 if (!pending.renameTo(target)) throw new IOException("Could not save document");
                 String title = displayName == null ? "كتاب PDF" : displayName
                         .replaceAll("[\\p{Cntrl}\\u202A-\\u202E\\u2066-\\u2069]", " ").trim();

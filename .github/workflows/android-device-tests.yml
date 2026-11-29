@@ -30,8 +30,6 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -49,6 +47,7 @@ jobs:
             adb shell rm -f /data/local/tmp/alquds-local-pdf-page.png
             adb shell rm -f /data/local/tmp/alquds-restored-home.png
             adb shell rm -f /data/local/tmp/alquds-polished-favorites.png /data/local/tmp/alquds-polished-sources.png /data/local/tmp/alquds-polished-discover.png
+            adb shell rm -f /data/local/tmp/alquds-polished-rarities.png
             bash tests/run_device_suite.sh
             mkdir -p visual-review
             adb pull /data/local/tmp/alquds-stage11-light.png visual-review/stage11-light.png
@@ -58,6 +57,7 @@ jobs:
             adb pull /data/local/tmp/alquds-polished-favorites.png visual-review/polished-favorites.png
             adb pull /data/local/tmp/alquds-polished-sources.png visual-review/polished-sources.png
             adb pull /data/local/tmp/alquds-polished-discover.png visual-review/polished-discover.png
+            adb pull /data/local/tmp/alquds-polished-rarities.png visual-review/rarities.png
             python3 tests/run_process_restart.py
       - name: Upload device failure diagnostics
         if: failure()

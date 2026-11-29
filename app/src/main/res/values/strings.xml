@@ -3,4 +3,11 @@
     <string name="app_name">مكتبة القدس الجديدة</string>
     <string name="erthi_identity">إرثي | ERTHI</string>
     <string name="erthi_slogan">علمٌ نافع، وأثرٌ باقٍ</string>
+    <string name="pdf_bookmark_add">إضافة علامة لهذه الصفحة</string>
+    <string name="pdf_bookmark_remove">إزالة علامة هذه الصفحة</string>
+    <string name="pdf_bookmarks">العلامات المرجعية</string>
+    <string name="pdf_bookmark_close">إغلاق</string>
+    <string name="pdf_bookmarks_empty">لا توجد علامات لهذا الكتاب.</string>
+    <string name="pdf_bookmark_page">صفحة %1$d</string>
+    <string name="pdf_bookmark_error">تعذر حفظ العلامة المرجعية. أعد المحاولة.</string>
 </resources>

@@ -8,9 +8,11 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
@@ -412,11 +414,13 @@ public class HeritageHomeActivity extends Activity {
                 float left = w - side - cellW - (i % columns) * (cellW + gap);
                 float top = y + (i / columns) * (cellH + gap);
                 RectF card = new RectF(left, top, left + cellW, top + cellH);
-                rounded(c, card, HeritagePalette.IVORY, HeritagePalette.GOLD, 12);
-                float iconSize = Math.min(cellW - dp(5), cellH - dp(29));
-                uiIcons.draw(c, images[i], card.centerX(), card.top + iconSize / 2 + dp(1), iconSize);
+                float labelHeight = dp(28);
+                float iconSize = Math.min(cellW - dp(5), cellH - labelHeight);
+                uiIcons.draw(c, images[i], card.centerX(), card.bottom - labelHeight - iconSize / 2, iconSize);
+                RectF shelf = new RectF(card.left, card.bottom - labelHeight, card.right, card.bottom);
+                drawShelf(c, shelf);
                 String category = categories[i];
-                drawCategoryLabel(c, category, card, cellW);
+                drawCategoryLabel(c, category, shelf, cellW);
                 hits.add(new Hit(card, category, () -> {
                     searchQuery = queryForCategory(category);
                     activeCategory = category;
@@ -458,7 +462,7 @@ public class HeritageHomeActivity extends Activity {
                         dp(9.5f), muted, Paint.Align.CENTER, false);
                 hits.add(new Hit(card, rare.title, () -> openDetail(rare)));
                 RectF favorite = new RectF(card.left + dp(3), card.top + dp(3),
-                        card.left + dp(46), card.top + dp(46));
+                        card.left + dp(51), card.top + dp(51));
                 drawFavorite(c, favorite, rare);
             }
             homeContentHeight = y + cardHeight;
@@ -484,25 +488,53 @@ public class HeritageHomeActivity extends Activity {
             invalidate();
         }
 
+        private void drawShelf(Canvas canvas, RectF shelf) {
+            float corner = dp(3);
+            RectF shadow = new RectF(shelf);
+            shadow.offset(0, dp(3));
+            p.setColor(HeritagePalette.DEEP);
+            canvas.drawRoundRect(shadow, corner, corner, p);
+            p.setShader(new LinearGradient(0, shelf.top, 0, shelf.bottom,
+                    HeritagePalette.IVORY, HeritagePalette.GOLD, Shader.TileMode.CLAMP));
+            canvas.drawRoundRect(shelf, corner, corner, p);
+            p.setShader(null);
+            stroke.setColor(HeritagePalette.LINE);
+            canvas.drawRoundRect(shelf, corner, corner, stroke);
+        }
+
         private void drawRarities(Canvas canvas) {
             drawPageTitle(canvas, "نوادر المكتبة", true);
-            float y = contentTop() + dp(54);
+            float top = contentTop() + dp(55);
+            float side = dp(16);
+            float gap = dp(8);
+            float width = getWidth() - 2 * side;
+            int columns = width >= dp(600) ? 5 : width >= dp(280) ? 3 : 2;
+            float cardWidth = (width - (columns - 1) * gap) / columns;
+            float coverHeight = cardWidth * 1.27f;
+            float cardHeight = coverHeight + dp(52);
+            drawSectionRule(canvas, side, getWidth() - side, top - dp(8));
             for (int i = 0; i < rareRecords.size(); i++) {
                 BookRecord record = rareRecords.get(i);
-                RectF card = new RectF(dp(16), y, getWidth() - dp(16), y + dp(98));
-                rounded(canvas, card, panel, line, 12);
-                drawRecordImage(canvas, new RectF(card.right - dp(93), y + dp(8),
-                        card.right - dp(8), card.bottom - dp(8)), record, i);
-                String title = ellipsize(record.title, 32);
-                text(canvas, title, card.right - dp(102), y + dp(32),
-                        fitTextSizePx(title, card.width() - dp(124), 15, 9, true),
-                        HeritagePalette.IVORY, Paint.Align.RIGHT, true);
-                text(canvas, record.dateLabel, card.right - dp(102), y + dp(58),
-                        dp(12), muted, Paint.Align.RIGHT, false);
-                hits.add(new Hit(card, record.title, () -> openDetail(record)));
-                y = card.bottom + dp(10);
+                float right = getWidth() - side - (i % columns) * (cardWidth + gap);
+                float y = top + (i / columns) * (cardHeight + gap);
+                RectF card = new RectF(right - cardWidth, y, right, y + cardHeight);
+                rounded(canvas, card, HeritagePalette.PAPER, HeritagePalette.LINE, 5);
+                drawRecordImage(canvas, new RectF(card.left + dp(5), y + dp(5),
+                        card.right - dp(5), y + coverHeight), record, i);
+                p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                p.setTextSize(dp(12));
+                android.text.TextPaint titlePaint = new android.text.TextPaint(p);
+                String title = android.text.TextUtils.ellipsize(record.title, titlePaint,
+                        cardWidth - dp(12), android.text.TextUtils.TruncateAt.END).toString();
+                text(canvas, title, card.centerX(), card.bottom - dp(30), dp(12),
+                        HeritagePalette.INK, Paint.Align.CENTER, true);
+                text(canvas, record.dateLabel, card.centerX(), card.bottom - dp(11),
+                        fitTextSizePx(record.dateLabel, cardWidth - dp(12), 10, 8, false),
+                        HeritagePalette.PAPER_MUTED, Paint.Align.CENTER, false);
+                hits.add(new Hit(card, record.title + "، " + record.dateLabel, () -> openDetail(record)));
             }
-            secondaryContentHeight = y + dp(8);
+            int rows = (rareRecords.size() + columns - 1) / columns;
+            secondaryContentHeight = top + rows * (cardHeight + gap);
         }
 
         private void drawFavorite(Canvas canvas, RectF hit, BookRecord record) {

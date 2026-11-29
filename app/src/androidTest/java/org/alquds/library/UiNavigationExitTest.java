@@ -64,6 +64,9 @@ public class UiNavigationExitTest {
             click("المصادر");screen(scenario,"المصادر");capture("sources");
             click("المرصد");screen(scenario,"مرصد التراث");capture("discover");
             click("الرئيسية");screen(scenario,"مكتبة القدس الجديدة");
+            click("نوادر المكتبة", "عرض كل نوادر المكتبة");
+            screen(scenario,"نوادر المكتبة");capture("rarities");
+            instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);screen(scenario,"مكتبة القدس الجديدة");
             click("القرآن وعلومه");screen(scenario,"القرآن وعلومه");
             instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);screen(scenario,"مكتبة القدس الجديدة");
             click("المكتبة");click("كتبي وقراءة PDF");windowText("كتبي على هذا الجهاز");
@@ -105,19 +108,24 @@ public class UiNavigationExitTest {
         }
     }
 
-    private void click(String text) {
-        long deadline=SystemClock.uptimeMillis()+15000;
-        while(SystemClock.uptimeMillis()<deadline) {
-            AccessibilityNodeInfo root=instrumentation.getUiAutomation().getRootInActiveWindow();
-            if(root!=null) for(AccessibilityNodeInfo node:root.findAccessibilityNodeInfosByText(text)) {
-                if(!text.contentEquals(node.getText()==null?"":node.getText())) continue;
-                AccessibilityNodeInfo target=node;
-                while(target!=null && !target.isClickable()) target=target.getParent();
-                if(target!=null && target.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {instrumentation.waitForIdleSync();return;}
+    private void click(String... labels) {
+        long deadline = SystemClock.uptimeMillis() + 15000;
+        while (SystemClock.uptimeMillis() < deadline) {
+            AccessibilityNodeInfo root = instrumentation.getUiAutomation().getRootInActiveWindow();
+            if (root != null) for (String label : labels) {
+                for (AccessibilityNodeInfo node : root.findAccessibilityNodeInfosByText(label)) {
+                    if (!label.contentEquals(node.getText() == null ? "" : node.getText())) continue;
+                    AccessibilityNodeInfo target = node;
+                    while (target != null && !target.isClickable()) target = target.getParent();
+                    if (target != null && target.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
+                        instrumentation.waitForIdleSync();
+                        return;
+                    }
+                }
             }
             SystemClock.sleep(50);
         }
-        fail("Missing action: "+text);
+        fail("Missing action: " + java.util.Arrays.toString(labels));
     }
     private void windowText(String text) {
         long deadline=SystemClock.uptimeMillis()+15000;

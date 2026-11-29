@@ -5,16 +5,12 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.graphics.pdf.PdfRenderer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 import android.view.View;
-import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -36,6 +32,8 @@ public final class LocalPdfActivity extends Activity {
     private LinearLayout content;
     private TextView status;
     private ImageView image;
+    private Button bookmarkToggle;
+    private List<Integer> bookmarkedPages;
     private Bitmap displayed;
     private String documentId;
     private int page, pages, generation;
@@ -76,6 +74,8 @@ public final class LocalPdfActivity extends Activity {
         if (image != null) image.setImageDrawable(null);
         if (displayed != null) { displayed.recycle(); displayed = null; }
         image = null;
+        bookmarkToggle = null;
+        bookmarkedPages = null;
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL); root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         root.setBackground(HeritagePalette.backdrop(this, dark));
@@ -170,6 +170,7 @@ public final class LocalPdfActivity extends Activity {
             try {
                 LocalPdfStore.Document document = store.get(id);
                 int index = requestedPage < 0 ? document.lastPage : Math.min(Math.max(0, requestedPage), document.pages - 1);
+                List<Integer> bookmarks = store.bookmarks(id);
                 handler.post(() -> {
                     if (isDestroyed() || request != generation) return;
                     page = index; pages = document.pages; busy = false;
@@ -181,6 +182,9 @@ public final class LocalPdfActivity extends Activity {
                     image = new ImageView(this); image.setAdjustViewBounds(true);
                     content.addView(image, new LinearLayout.LayoutParams(-1, -2));
                     content.addView(text("الصفحة صورة؛ لا تتوفر قراءة نص PDF بقارئ الشاشة في هذا الإصدار.", 14));
+                    bookmarkedPages = bookmarks;
+                    bookmarkToggle = button(bookmarkLabel(), this::toggleBookmark);
+                    button(getString(R.string.pdf_bookmarks), this::showBookmarks);
                     render(index);
                 });
             } catch (IOException | RuntimeException error) {
@@ -196,15 +200,8 @@ public final class LocalPdfActivity extends Activity {
         status.setText("جارٍ عرض الصفحة…");
         worker.execute(() -> {
             Bitmap bitmap = null;
-            try (ParcelFileDescriptor descriptor = ParcelFileDescriptor.open(store.file(id), ParcelFileDescriptor.MODE_READ_ONLY);
-                 PdfRenderer renderer = new PdfRenderer(descriptor);
-                 PdfRenderer.Page pdfPage = renderer.openPage(index)) {
-                float scale = Math.min(1600f / pdfPage.getWidth(), 2400f / pdfPage.getHeight());
-                int width = Math.max(1, Math.round(pdfPage.getWidth() * scale));
-                int height = Math.max(1, Math.round(pdfPage.getHeight() * scale));
-                bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-                bitmap.eraseColor(Color.WHITE);
-                pdfPage.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+            try {
+                bitmap = IsolatedPdfRenderer.render(this, store.file(id), index);
                 store.savePage(id, index);
                 Bitmap result = bitmap; bitmap = null;
                 handler.post(() -> {
@@ -219,6 +216,48 @@ public final class LocalPdfActivity extends Activity {
                 failure(request, "تعذر عرض الصفحة أو حفظ موضعها. ارجع إلى كتبك وأعد المحاولة.");
             }
         });
+    }
+
+    private String bookmarkLabel() {
+        return getString(bookmarkedPages.contains(page)
+                ? R.string.pdf_bookmark_remove : R.string.pdf_bookmark_add);
+    }
+
+    private void toggleBookmark() {
+        int request = generation;
+        String id = documentId;
+        int index = page;
+        boolean save = !bookmarkedPages.contains(index);
+        busy = true;
+        worker.execute(() -> {
+            try {
+                store.setBookmark(id, index, save);
+                List<Integer> updated = store.bookmarks(id);
+                handler.post(() -> {
+                    if (isDestroyed() || request != generation) return;
+                    bookmarkedPages = updated;
+                    bookmarkToggle.setText(bookmarkLabel());
+                    busy = false;
+                });
+            } catch (IOException | RuntimeException error) {
+                failure(request, getString(R.string.pdf_bookmark_error));
+            }
+        });
+    }
+
+    private void showBookmarks() {
+        AndalusianDialog dialog = new AndalusianDialog(this);
+        dialog.setTitle(R.string.pdf_bookmarks).setNegativeButton(R.string.pdf_bookmark_close, null);
+        if (bookmarkedPages.isEmpty()) {
+            dialog.setMessage(R.string.pdf_bookmarks_empty);
+        } else {
+            String[] labels = new String[bookmarkedPages.size()];
+            for (int i = 0; i < labels.length; i++) {
+                labels[i] = getString(R.string.pdf_bookmark_page, bookmarkedPages.get(i) + 1);
+            }
+            dialog.setItems(labels, (window, which) -> open(documentId, bookmarkedPages.get(which)));
+        }
+        dialog.show();
     }
 
     private void jump() {

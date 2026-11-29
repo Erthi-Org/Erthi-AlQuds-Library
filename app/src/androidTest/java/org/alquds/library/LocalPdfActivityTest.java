@@ -29,8 +29,13 @@ public class LocalPdfActivityTest {
                     await(scenario, "الصفحة 1 من 2");
                     importedId[0] = store.list().stream().filter(item -> item.title.equals("اختبار قارئ محلي.pdf")).findFirst().get().id;
                     assertEquals(1, context.getContentResolver().delete(PdfFixtureProvider.URI, null, null));
+                    click(scenario, "إضافة علامة لهذه الصفحة");
+                    await(scenario, "إزالة علامة هذه الصفحة");
                     click(scenario, "الصفحة التالية");
                     await(scenario, "الصفحة 2 من 2");
+                    click(scenario, "إضافة علامة لهذه الصفحة");
+                    await(scenario, "إزالة علامة هذه الصفحة");
+                    assertEquals(java.util.Arrays.asList(0, 1), store.bookmarks(importedId[0]));
                     scenario.recreate();
                     await(scenario, "الصفحة 2 من 2");
                     android.app.Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
@@ -46,6 +51,9 @@ public class LocalPdfActivityTest {
                     await(scenario, "اختبار قارئ محلي.pdf — 2 صفحة");
                     click(scenario, "اختبار قارئ محلي.pdf — 2 صفحة");
                     await(scenario, "الصفحة 2 من 2");
+                    click(scenario, "إزالة علامة هذه الصفحة");
+                    await(scenario, "إضافة علامة لهذه الصفحة");
+                    assertEquals(java.util.Collections.singletonList(0), store.bookmarks(importedId[0]));
                 }
             } finally {
                 if (importedId[0] != null) store.delete(importedId[0]);

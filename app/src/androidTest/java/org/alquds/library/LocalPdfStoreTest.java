@@ -1,6 +1,7 @@
 package org.alquds.library;
 
 import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import java.io.ByteArrayInputStream;
@@ -47,12 +48,45 @@ public class LocalPdfStoreTest {
         catch (IOException expected) { assertEquals(1, store.get(document.id).lastPage); }
     }
 
+    @Test public void upgradesExistingDocumentsAndKeepsMultipleBookmarks() throws Exception {
+        String id = UUID.randomUUID().toString();
+        assertTrue(directory.mkdirs());
+        File pdf = store.file(id);
+        try (java.io.FileOutputStream output = new java.io.FileOutputStream(pdf)) {
+            output.write(PdfFixtures.twoPages());
+        }
+        try (SQLiteDatabase versionOne = context.openOrCreateDatabase(name + ".db", 0, null)) {
+            versionOne.execSQL("CREATE TABLE documents(id TEXT PRIMARY KEY,title TEXT NOT NULL,"
+                    + "pages INTEGER NOT NULL CHECK(pages>0),last_page INTEGER NOT NULL DEFAULT 0 "
+                    + "CHECK(last_page>=0 AND last_page<pages),created_at INTEGER NOT NULL)");
+            versionOne.execSQL("INSERT INTO documents VALUES(?, ?, 2, 1, 0)", new String[]{id, "كتاب موجود.pdf"});
+            versionOne.setVersion(1);
+        }
+        assertEquals("كتاب موجود.pdf", store.get(id).title);
+        assertEquals(1, store.get(id).lastPage);
+        assertTrue(pdf.isFile());
+        assertTrue(store.bookmarks(id).isEmpty());
+        store.setBookmark(id, 1, true);
+        store.setBookmark(id, 0, true);
+        store.setBookmark(id, 1, true);
+        store.close();
+        store = new LocalPdfStore(context, name + ".db", name);
+        assertEquals(java.util.Arrays.asList(0, 1), store.bookmarks(id));
+        store.setBookmark(id, 0, false);
+        assertEquals(java.util.Collections.singletonList(1), store.bookmarks(id));
+        assertEquals(1, store.get(id).lastPage);
+        store.delete(id);
+        assertTrue(store.bookmarks(id).isEmpty());
+    }
+
     @Test public void rejectsInvalidAndTruncatedFilesWithoutAddingRecords() throws Exception {
         for (byte[] bytes : new byte[][]{new byte[0], "not a PDF".getBytes(java.nio.charset.StandardCharsets.UTF_8), "%PDF-broken".getBytes(java.nio.charset.StandardCharsets.UTF_8)}) {
             try { store.importPdf(new ByteArrayInputStream(bytes), "document.pdf"); fail("Invalid PDF accepted"); }
             catch (IOException | RuntimeException expected) { assertTrue(store.list().isEmpty()); }
             assertEquals(0, directory.listFiles().length);
         }
+        LocalPdfStore.Document next = store.importPdf(new ByteArrayInputStream(PdfFixtures.twoPages()), "document.pdf");
+        assertEquals(2, next.pages);
     }
 
     @Test public void streamSizeLimitDoesNotTrustProviderMetadata() throws Exception {
