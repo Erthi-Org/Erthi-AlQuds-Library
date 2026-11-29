@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 
-if gradle --no-daemon connectedDebugAndroidTest; then
+if ./gradlew --no-daemon connectedDebugAndroidTest; then
     exit 0
 else
     gradle_status=$?

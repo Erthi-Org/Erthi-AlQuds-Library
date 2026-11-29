@@ -25,8 +25,6 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
       - name: Verify preinstalled Android SDK
         run: |
           test -n "$ANDROID_HOME"
@@ -43,9 +41,9 @@ jobs:
           test -f app/src/main/java/org/alquds/library/MainActivity.java
           grep -q 'android.permission.INTERNET' app/src/main/AndroidManifest.xml
       - name: Build and unit test
-        run: gradle --no-daemon clean testDebugUnitTest assembleDebug assembleDebugAndroidTest
+        run: ./gradlew --no-daemon clean testDebugUnitTest assembleDebug assembleDebugAndroidTest
       - name: Run lint
-        run: gradle --no-daemon lintDebug
+        run: ./gradlew --no-daemon lintDebug
       - name: Generate APK checksum
         working-directory: app/build/outputs/apk/debug
         run: sha256sum *.apk > SHA256SUMS
