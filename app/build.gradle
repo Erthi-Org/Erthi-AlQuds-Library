@@ -1,0 +1,90 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.alquds.library'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'org.alquds.library'
+        minSdk 24
+        targetSdk 35
+        versionCode 22
+        versionName '1.8.1'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        // The two process probes must run separately with a force-stop between them.
+        testInstrumentationRunnerArguments notClass: 'org.alquds.library.ProcessRestartProbe'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
+
+
+tasks.register('generateDebugSbom') {
+    group = 'verification'
+    description = 'Writes a CycloneDX inventory of the debug app and its test dependencies.'
+    def destination = layout.buildDirectory.file('reports/sbom/alquds-debug.cdx.json')
+    outputs.file(destination)
+    outputs.upToDateWhen { false }
+
+    doLast {
+        def version = android.defaultConfig.versionName
+        def appRef = "pkg:generic/org.alquds.library@${version}".toString()
+        def components = [:]
+        def edges = [(appRef): new TreeSet<String>()]
+        def classpaths = ['debugRuntimeClasspath', 'debugAndroidTestRuntimeClasspath',
+                          'debugUnitTestRuntimeClasspath']
+        classpaths.each { name ->
+            def root = configurations.getByName(name).incoming.resolutionResult.root
+            def pending = [root] as ArrayDeque
+            def visited = [] as Set
+            def ref = { id -> "pkg:maven/${id.group}/${id.module}@${id.version}".toString() }
+            while (!pending.isEmpty()) {
+                def from = pending.removeFirst()
+                if (!visited.add(from.id)) continue
+                def fromRef = from.id == root.id ? appRef : ref(from.id)
+                from.dependencies.each { dependency ->
+                    if (dependency instanceof org.gradle.api.artifacts.result.UnresolvedDependencyResult) {
+                        throw new GradleException("Cannot inventory ${dependency.requested}", dependency.failure)
+                    }
+                    def selected = dependency.selected
+                    def id = selected.id
+                    if (!(id instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier)) return
+                    def toRef = ref(id)
+                    def component = components.computeIfAbsent(toRef) {
+                        [type: 'library', 'bom-ref': toRef, group: id.group, name: id.module,
+                         version: id.version, purl: toRef, scope: 'excluded',
+                         properties: [[name: 'alquds:gradle:configurations', value: '']]]
+                    }
+                    def scopes = component.properties[0]
+                    if (!scopes.value.split(',').contains(name)) {
+                        scopes.value = scopes.value ? scopes.value + ',' + name : name
+                    }
+                    if (name == 'debugRuntimeClasspath') component.scope = 'required'
+                    edges.computeIfAbsent(fromRef) { new TreeSet<String>() }.add(toRef)
+                    edges.computeIfAbsent(toRef) { new TreeSet<String>() }
+                    pending.add(selected)
+                }
+            }
+        }
+        def bom = [bomFormat: 'CycloneDX', specVersion: '1.5', version: 1,
+                   metadata: [component: [type: 'application', 'bom-ref': appRef,
+                                          name: 'org.alquds.library', version: version, purl: appRef]],
+                   components: components.values().sort { it['bom-ref'] },
+                   dependencies: edges.sort().collect { from, to -> [ref: from, dependsOn: to] }]
+        def file = destination.get().asFile
+        file.parentFile.mkdirs()
+        file.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(bom)) + '\n'
+    }
+}

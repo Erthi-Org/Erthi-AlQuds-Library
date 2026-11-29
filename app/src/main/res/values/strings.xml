@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مكتبة القدس الجديدة</string>
+    <string name="erthi_identity">إرثي | ERTHI</string>
+    <string name="erthi_slogan">علمٌ نافع، وأثرٌ باقٍ</string>
+    <string name="pdf_bookmark_add">إضافة علامة لهذه الصفحة</string>
+    <string name="pdf_bookmark_remove">إزالة علامة هذه الصفحة</string>
+    <string name="pdf_bookmarks">العلامات المرجعية</string>
+    <string name="pdf_bookmark_close">إغلاق</string>
+    <string name="pdf_bookmarks_empty">لا توجد علامات لهذا الكتاب.</string>
+    <string name="pdf_bookmark_page">صفحة %1$d</string>
+    <string name="pdf_bookmark_error">تعذر حفظ العلامة المرجعية. أعد المحاولة.</string>
+    <string name="pdf_shelf_search">ابحث في كتبك على هذا الجهاز</string>
+    <string name="pdf_shelf_no_matches">لا توجد كتب مطابقة.</string>
+    <string name="pdf_shelf_count">الكتب المحلية: %1$d</string>
+    <string name="pdf_text_search">البحث في نص PDF</string>
+    <string name="pdf_text_query">أدخل نص البحث</string>
+    <string name="pdf_text_scanning">جارٍ فحص طبقة النص…</string>
+    <string name="pdf_text_partial">نتائج جزئية من نص PDF</string>
+    <string name="pdf_text_partial_empty">لا توجد نتائج في الصفحات التي فُحصت ضمن الحدود.</string>
+    <string name="pdf_text_absent">لا توجد طبقة نص قابلة للبحث في الصفحات المفحوصة. قد يكون الملف مصورًا.</string>
+    <string name="pdf_text_error">تعذر البحث في طبقة النص لهذا الملف.</string>
+</resources>
