@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">AlQuds New Library</string>
+    <string name="erthi_identity">ERTHI</string>
+    <string name="erthi_slogan">Useful knowledge, lasting impact</string>
+    <string name="pdf_bookmark_add">Bookmark this page</string>
+    <string name="pdf_bookmark_remove">Remove this bookmark</string>
+    <string name="pdf_bookmarks">Bookmarks</string>
+    <string name="pdf_bookmark_close">Close</string>
+    <string name="pdf_bookmarks_empty">No bookmarks for this book.</string>
+    <string name="pdf_bookmark_page">Page %1$d</string>
+    <string name="pdf_bookmark_error">Could not save the bookmark. Try again.</string>
+    <string name="pdf_shelf_search">Search books on this device</string>
+    <string name="pdf_shelf_no_matches">No matching books.</string>
+    <string name="pdf_shelf_count">Local books: %1$d</string>
+</resources>

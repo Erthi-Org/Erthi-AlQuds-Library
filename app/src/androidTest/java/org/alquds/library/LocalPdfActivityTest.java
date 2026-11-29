@@ -30,12 +30,12 @@ public class LocalPdfActivityTest {
                     await(scenario, "الصفحة 1 من 2");
                     importedId[0] = store.list().stream().filter(item -> item.title.equals("اختبار قارئ محلي.pdf")).findFirst().get().id;
                     assertEquals(1, context.getContentResolver().delete(PdfFixtureProvider.URI, null, null));
-                    click(scenario, "إضافة علامة لهذه الصفحة");
-                    await(scenario, "إزالة علامة هذه الصفحة");
+                    click(scenario, context.getString(R.string.pdf_bookmark_add));
+                    await(scenario, context.getString(R.string.pdf_bookmark_remove));
                     click(scenario, "الصفحة التالية");
                     await(scenario, "الصفحة 2 من 2");
-                    click(scenario, "إضافة علامة لهذه الصفحة");
-                    await(scenario, "إزالة علامة هذه الصفحة");
+                    click(scenario, context.getString(R.string.pdf_bookmark_add));
+                    await(scenario, context.getString(R.string.pdf_bookmark_remove));
                     assertEquals(java.util.Arrays.asList(0, 1), store.bookmarks(importedId[0]));
                     scenario.recreate();
                     await(scenario, "الصفحة 2 من 2");
@@ -46,14 +46,14 @@ public class LocalPdfActivityTest {
                 try (ActivityScenario<LocalPdfActivity> scenario = ActivityScenario.launch(LocalPdfActivity.class)) {
                     await(scenario, "اختبار قارئ محلي.pdf — 2 صفحة");
                     setSearch(scenario, "مخطوط مفقود");
-                    await(scenario, "لا توجد كتب مطابقة.");
+                    await(scenario, context.getString(R.string.pdf_shelf_no_matches));
                     setSearch(scenario, "إختِبار قارئ");
                     await(scenario, "اختبار قارئ محلي.pdf — 2 صفحة");
                     capture("personal-search");
                     click(scenario, "اختبار قارئ محلي.pdf — 2 صفحة");
                     await(scenario, "الصفحة 2 من 2");
-                    click(scenario, "إزالة علامة هذه الصفحة");
-                    await(scenario, "إضافة علامة لهذه الصفحة");
+                    click(scenario, context.getString(R.string.pdf_bookmark_remove));
+                    await(scenario, context.getString(R.string.pdf_bookmark_add));
                     assertEquals(java.util.Collections.singletonList(0), store.bookmarks(importedId[0]));
                 }
             } finally {
@@ -76,7 +76,7 @@ public class LocalPdfActivityTest {
 
     private static void setSearch(ActivityScenario<LocalPdfActivity> scenario, String query) {
         scenario.onActivity(activity -> {
-            TextView input = find(activity.findViewById(android.R.id.content), "ابحث في كتبك على هذا الجهاز");
+            TextView input = find(activity.findViewById(android.R.id.content), activity.getString(R.string.pdf_shelf_search));
             assertTrue(input instanceof EditText);
             input.setText(query);
         });

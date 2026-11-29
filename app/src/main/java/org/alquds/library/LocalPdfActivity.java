@@ -121,6 +121,7 @@ public final class LocalPdfActivity extends Activity {
             try { startActivityForResult(intent, PICK_PDF); }
             catch (android.content.ActivityNotFoundException error) { status.setText("لا يوجد منتقي ملفات متاح على الجهاز."); }
         });
+        button(getString(R.string.epub_shelf), () -> startActivity(new Intent(this, EpubActivity.class)));
         EditText search = new EditText(this);
         search.setSingleLine(true);
         search.setHint(R.string.pdf_shelf_search);

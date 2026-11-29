@@ -11,6 +11,7 @@
         android:usesCleartextTraffic="false">
         <service android:name=".PdfRenderService" android:exported="false"
             android:isolatedProcess="true" android:process=":pdf" />
+        <activity android:name=".EpubActivity" android:exported="false" />
         <activity android:name=".LocalPdfActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="false" />
         <activity

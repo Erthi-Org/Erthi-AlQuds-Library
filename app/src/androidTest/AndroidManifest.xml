@@ -3,5 +3,8 @@
         <provider android:name="org.alquds.library.PdfFixtureProvider"
             android:authorities="org.alquds.library.test.pdf-fixture"
             android:exported="true" android:grantUriPermissions="true" />
+        <provider android:name="org.alquds.library.EpubFixtureProvider"
+            android:authorities="org.alquds.library.test.epub-fixture"
+            android:exported="true" android:grantUriPermissions="true" />
     </application>
 </manifest>
