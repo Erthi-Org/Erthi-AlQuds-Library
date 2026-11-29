@@ -79,6 +79,20 @@ public class EpubLibraryTest {
         assertTrue(library.bookmarks(id).isEmpty());
     }
 
+    @Test public void reimportRepairsMissingPrivateCopyAndPreservesReadingState() throws Exception {
+        Map<String, String> original = EpubFixtures.book(true);
+        String id = install(original);
+        EpubLibrary.Position saved = new EpubLibrary.Position(1, 8);
+        library.savePosition(id, saved);
+        library.addBookmark(id, saved);
+        assertTrue(new File(context.getNoBackupFilesDir(), name + "/" + id + ".epub").delete());
+        assertEquals(id, install(original));
+        assertEquals(2, library.read(id).chapters.size());
+        assertEquals(1, library.list().size());
+        assertEquals(8, library.entry(id).offset);
+        assertEquals(8, library.bookmarks(id).get(0).offset);
+    }
+
     @Test public void rejectsPathsOutsideArchiveAndProtectedPackagesWithoutLosingBooks() throws Exception {
         String retained = install(EpubFixtures.book(true));
         Map<String, String> unsafe = EpubFixtures.book(true);

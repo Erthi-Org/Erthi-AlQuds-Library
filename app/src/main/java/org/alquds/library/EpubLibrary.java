@@ -117,9 +117,15 @@ final class EpubLibrary extends SQLiteOpenHelper {
                 row.put("id", id);
                 row.put("title", book.title.isEmpty() ? safeTitle(fallbackTitle) : book.title);
                 row.put("author", book.author);
+                boolean replaceMissingCopy;
+                try (Cursor existing = database.rawQuery("SELECT 1 FROM books WHERE id=?", new String[]{id})) {
+                    replaceMissingCopy = existing.moveToFirst();
+                }
                 if (!pending.renameTo(destination)) throw new IOException("Cannot commit EPUB copy");
                 try {
-                    database.insertOrThrow("books", null, row);
+                    // Reimporting matching bytes also repairs a missing private copy without
+                    // resetting its reading state or bookmarks.
+                    if (!replaceMissingCopy) database.insertOrThrow("books", null, row);
                 } catch (RuntimeException failure) {
                     destination.delete();
                     throw failure;

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "policy": "Availability and API access do not establish redistribution, offline download, or reuse rights.",
   "sources": [
     {
@@ -7,42 +7,114 @@
       "url": "https://www.qdl.qa/",
       "rights_holder": "Item-specific",
       "use": "Search and item links",
-      "review": "Pending item rights and provider terms"
+      "review": "Pending item rights and provider terms",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "id": "WDL",
       "url": "https://www.loc.gov/collections/world-digital-library/",
       "rights_holder": "Item-specific",
       "use": "Search and item links",
-      "review": "Pending item rights and provider terms"
+      "review": "Pending item rights and provider terms",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "id": "LOC",
       "url": "https://www.loc.gov/",
       "rights_holder": "Item-specific",
       "use": "Source link",
-      "review": "Pending item rights and provider terms"
+      "review": "Pending item rights and provider terms",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "id": "BOD",
       "url": "https://digital.bodleian.ox.ac.uk/",
       "rights_holder": "Item-specific",
       "use": "Record links and IIIF previews",
-      "review": "Pending item and manifest licenses"
+      "review": "Pending item and manifest licenses",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "id": "IA",
       "url": "https://archive.org/",
       "rights_holder": "Item-specific",
       "use": "Search, item links and thumbnails",
-      "review": "Pending item rights and provider terms"
+      "review": "Pending item rights and provider terms",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "id": "MP3Quran",
       "url": "https://www.mp3quran.net/",
       "rights_holder": "Recording-specific",
       "use": "Reciter metadata and streaming",
-      "review": "Pending recording rights and provider terms"
+      "review": "Pending recording rights and provider terms",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     }
   ],
   "assets": [
@@ -53,7 +125,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "al_quds_library_icon.xml",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable/heritage_emblem.png",
@@ -62,7 +146,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_emblem.png",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_cat_biography.webp",
@@ -71,7 +167,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_cat_biography.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_cat_geography.webp",
@@ -80,7 +188,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_cat_geography.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_cat_hadith.webp",
@@ -89,7 +209,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_cat_hadith.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_cat_history.webp",
@@ -98,7 +230,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_cat_history.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_cat_language.webp",
@@ -107,7 +251,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_cat_language.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_cat_law.webp",
@@ -116,7 +272,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_cat_law.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_cat_quran.webp",
@@ -125,7 +293,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_cat_quran.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_cat_science.webp",
@@ -134,7 +314,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_cat_science.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_header.webp",
@@ -143,7 +335,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_header.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_quran.webp",
@@ -152,7 +356,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_quran.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/heritage_zellige.webp",
@@ -161,7 +377,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "heritage_zellige.webp",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_books.png",
@@ -170,7 +398,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_books.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_favorite.png",
@@ -179,7 +419,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_favorite.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_moon.png",
@@ -188,7 +440,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_moon.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_search.png",
@@ -197,7 +461,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_search.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_sun.png",
@@ -206,7 +482,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_sun.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_back.png",
@@ -215,7 +503,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_back.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_bookmark.png",
@@ -224,7 +524,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_bookmark.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_checked.png",
@@ -233,7 +545,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_checked.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_close.png",
@@ -242,7 +566,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_close.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_compass.png",
@@ -251,7 +587,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_compass.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_delete.png",
@@ -260,7 +608,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_delete.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_exit.png",
@@ -269,7 +629,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_exit.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_filter.png",
@@ -278,7 +650,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_filter.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_folder.png",
@@ -287,7 +671,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_folder.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_geography.png",
@@ -296,7 +692,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_geography.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_hadith.png",
@@ -305,7 +713,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_hadith.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_headphones.png",
@@ -314,7 +734,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_headphones.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_history.png",
@@ -323,7 +755,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_history.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_home.png",
@@ -332,7 +776,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_home.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_info.png",
@@ -341,7 +797,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_info.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_language.png",
@@ -350,7 +818,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_language.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_law.png",
@@ -359,7 +839,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_law.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_menu.png",
@@ -368,7 +860,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_menu.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_next.png",
@@ -377,7 +881,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_next.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_page.png",
@@ -386,7 +902,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_page.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_pause.png",
@@ -395,7 +923,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_pause.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_people.png",
@@ -404,7 +944,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_people.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_play.png",
@@ -413,7 +965,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_play.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_quran.png",
@@ -422,7 +986,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_quran.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_refresh.png",
@@ -431,7 +1007,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_refresh.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_save.png",
@@ -440,7 +1028,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_save.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_science.png",
@@ -449,7 +1049,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_science.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_share.png",
@@ -458,7 +1070,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_share.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_sources.png",
@@ -467,7 +1091,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_sources.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-nodpi/ic_ui_unchecked.png",
@@ -476,7 +1112,19 @@
       "rights_holder": "Microsoft Corporation",
       "license": "MIT",
       "terms": "Preserve the license and copyright notice",
-      "review": "License and pinned asset hash recorded"
+      "review": "License and pinned asset hash recorded",
+      "author": null,
+      "edition": null,
+      "attribution": "Microsoft Corporation — Fluent Emoji",
+      "verification_date": "2026-11-29",
+      "verification_scope": "Bundled MIT notice and pinned asset SHA-256",
+      "title": "ic_ui_unchecked.png",
+      "permissions": {
+        "distribution": "granted_with_notice",
+        "modification": "granted_with_notice",
+        "download": "granted_with_notice",
+        "extraction": "granted_with_notice"
+      }
     },
     {
       "path": "app/src/main/res/drawable-v26/al_quds_library_icon.xml",
@@ -485,7 +1133,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "al_quds_library_icon.xml",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "app/src/main/res/drawable-v26/launcher_foreground.xml",
@@ -494,7 +1154,19 @@
       "rights_holder": null,
       "license": null,
       "terms": null,
-      "review": "Bundled project asset; item provenance and distribution terms pending"
+      "review": "Bundled project asset; item provenance and distribution terms pending",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "launcher_foreground.xml",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "path": "docs/design/AlQuds-Approved-Design.pdf",
@@ -503,7 +1175,19 @@
       "rights_holder": null,
       "license": null,
       "terms": "Owner supplied as repository design reference",
-      "review": "Reference only; no authorization inferred for extracting embedded artwork or book covers"
+      "review": "Reference only; no authorization inferred for extracting embedded artwork or book covers",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "title": "AlQuds-Approved-Design.pdf",
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     }
   ],
   "records": [
@@ -519,7 +1203,19 @@
       "iiif_manifest": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/9f5d7f6d-843d-49c2-aee3-18ea29ccf273.json",
       "rights_holder": null,
       "license": null,
-      "review": "Existing app metadata; verify record and image terms against holding institution"
+      "review": "Existing app metadata; verify record and image terms against holding institution",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "title": "De materia medica — نسخة عربية",
@@ -533,7 +1229,19 @@
       "iiif_manifest": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/a13ff6ad-5858-45f1-9b06-56e034d68500.json",
       "rights_holder": null,
       "license": null,
-      "review": "Existing app metadata; verify record and image terms against holding institution"
+      "review": "Existing app metadata; verify record and image terms against holding institution",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "title": "Zij i jadid-i Sultani",
@@ -547,7 +1255,19 @@
       "iiif_manifest": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/4c03cc08-80b8-45bc-94f9-a02be81a4784.json",
       "rights_holder": null,
       "license": null,
-      "review": "Existing app metadata; verify record and image terms against holding institution"
+      "review": "Existing app metadata; verify record and image terms against holding institution",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "title": "كليلة ودمنة — MS. Pococke 400",
@@ -561,7 +1281,19 @@
       "iiif_manifest": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/8face4cc-d7dc-4ec6-8315-64b8c171dd76.json",
       "rights_holder": null,
       "license": null,
-      "review": "Existing app metadata; verify record and image terms against holding institution"
+      "review": "Existing app metadata; verify record and image terms against holding institution",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "title": "نزهة المشتاق للإدريسي — MS. Pococke 375",
@@ -575,7 +1307,19 @@
       "iiif_manifest": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/ced0d8bd-1019-4af2-9086-e411115f1507.json",
       "rights_holder": null,
       "license": null,
-      "review": "Existing app metadata; verify record and image terms against holding institution"
+      "review": "Existing app metadata; verify record and image terms against holding institution",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "title": "كتاب غرائب الفنون وملح العيون",
@@ -589,7 +1333,19 @@
       "iiif_manifest": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/748a9d50-5a3a-440e-ab9d-567dd68b6abb.json",
       "rights_holder": null,
       "license": null,
-      "review": "Existing app metadata; verify record and image terms against holding institution"
+      "review": "Existing app metadata; verify record and image terms against holding institution",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     },
     {
       "title": "نسخة جغرافية عربية — MS. Greaves 42",
@@ -603,7 +1359,24 @@
       "iiif_manifest": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/c99d2caf-7abc-4593-97a7-02bf17213f35.json",
       "rights_holder": null,
       "license": null,
-      "review": "Existing app metadata; verify record and image terms against holding institution"
+      "review": "Existing app metadata; verify record and image terms against holding institution",
+      "author": null,
+      "edition": null,
+      "attribution": null,
+      "verification_date": null,
+      "verification_scope": null,
+      "sha256": null,
+      "permissions": {
+        "distribution": "unknown",
+        "modification": "unknown",
+        "download": "unknown",
+        "extraction": "unknown"
+      }
     }
-  ]
+  ],
+  "permission_policy": {
+    "unknown": "No item-level evidence. Availability and provider links alone do not authorize use.",
+    "granted_with_notice": "The bundled MIT license permits these operations when the copyright and license notices are preserved."
+  },
+  "scope_note": "This registry covers shipped assets and built-in records and provider references. Imported personal EPUB/PDF files and reader metadata remain on the device."
 }

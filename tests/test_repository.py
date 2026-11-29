@@ -1,4 +1,5 @@
 """Executable source/schema checks. These do NOT replace Android build or device tests."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -108,6 +109,32 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(renderers[0].get(ANDROID + "exported"), "false")
         self.assertEqual(renderers[0].get(ANDROID + "isolatedProcess"), "true")
         self.assertTrue(renderers[0].get(ANDROID + "process", "").startswith(":"))
+
+    def test_epub_uses_private_activity_without_storage_permissions(self):
+        manifest = ET.parse(ROOT / "app/src/main/AndroidManifest.xml").getroot()
+        activities = manifest.findall("./application/activity")
+        reader = [activity for activity in activities if activity.get(ANDROID + "name") == ".EpubActivity"]
+        self.assertEqual(len(reader), 1)
+        self.assertEqual(reader[0].get(ANDROID + "exported"), "false")
+        permissions = {node.get(ANDROID + "name") for node in manifest.findall("uses-permission")}
+        self.assertFalse(permissions & {"android.permission.MANAGE_EXTERNAL_STORAGE",
+                                       "android.permission.READ_EXTERNAL_STORAGE",
+                                       "android.permission.WRITE_EXTERNAL_STORAGE"})
+
+    def test_content_registry_digests_and_evidence(self):
+        registry = json.loads((ROOT / "docs/CONTENT_REGISTRY.json").read_text())
+        self.assertEqual(registry["schema_version"], 2)
+        required = {"distribution", "modification", "download", "extraction"}
+        for group in ("sources", "records", "assets"):
+            for item in registry[group]:
+                self.assertEqual(set(item["permissions"]), required)
+                if group == "assets":
+                    raw = (ROOT / item["path"]).read_bytes()
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), item["sha256"], item["path"])
+                if any(value == "granted_with_notice" for value in item["permissions"].values()):
+                    self.assertEqual(item["license"], "MIT")
+                    self.assertTrue(item["attribution"])
+                    self.assertTrue(item["verification_date"])
 
     def test_resource_xml_is_well_formed(self):
         for path in (ROOT / "app/src/main/res").rglob("*.xml"):
