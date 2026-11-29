@@ -2,7 +2,15 @@
 
 علمٌ نافع، وأثرٌ باقٍ · [erthi.org](https://erthi.org)
 
-تطبيق Android عربي لتصفح فهرس محلي وقراءة ملفات PDF الشخصية دون رفعها إلى خادم. النسخة التجريبية الحالية **1.6.1 (19)**، وليست إصدار إنتاج.
+تطبيق Android عربي لتصفح فهرس محلي وقراءة ملفات PDF الشخصية دون رفعها إلى خادم. إصدار فرع التطوير الحالي **1.8.1 (22)**. تتوفر بوابات الاختبار والأدلة عبر طلب الدمج #1.
+
+## خط أساس التطوير
+
+تعرض الرئيسية بطاقة التلاوات والأقسام الثمانية والنوادر والمفضلة. للوصول إلى البحث في المصادر اضغط «المكتبة» ثم «البحث في المصادر». يتيح قارئ PDF حفظ علامات مرجعية متعددة لكل كتاب إلى جانب آخر موضع قراءة. يمكن البحث محليًا في عناوين ملفات PDF المستوردة.
+
+[دليل المستخدم](docs/USER_GUIDE_AR.md) · [دليل المطور](docs/DEVELOPER_GUIDE.md) · [الخصوصية](docs/PRIVACY.md) · [سجل التغييرات](CHANGELOG.md)
+
+[مصفوفة المتطلبات](docs/FEATURE_PARITY.md) · [المواصفات البصرية](docs/design/DESIGN_SPECIFICATION.md) · [بوابات الإصدار](docs/RELEASE_CHECKLIST.md) · [طلب الدمج #1](https://github.com/Erthi-Org/Erthi-AlQuds-Library/pull/1)
 
 ## استعادة الشاشة الرئيسية — 1.6.1
 
@@ -34,14 +42,14 @@
 
 ## التشغيل والفحص
 
-المتطلبات Java 17 وGradle 8.9 وAndroid SDK 35؛ minSdk 24 وtargetSdk 35. لا يتوفر Gradle Wrapper بعد.
+المتطلبات Java 17 وAndroid SDK 35 وBuild Tools 34.0.0. الحد الأدنى API 24 والهدف API 35. ينزّل Gradle Wrapper الإصدار 8.9 ويتحقق من بصمة التوزيعة.
 
 ```sh
 python3 -m unittest discover -s tests -v
 python3 tools/check_source_policy.py
-gradle --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest lintDebug
-# Disposable emulator only:
-gradle --no-daemon connectedDebugAndroidTest
+./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest lintDebug
+# على محاكي اختباري مخصص
+./gradlew --no-daemon connectedDebugAndroidTest
 python3 tests/run_process_restart.py
 ```
 
