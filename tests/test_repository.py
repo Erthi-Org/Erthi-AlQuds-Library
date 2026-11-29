@@ -100,6 +100,15 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(app.attrib[ANDROID + "allowBackup"], "false")
         self.assertTrue((JAVA / (app.find("activity").attrib[ANDROID + "name"][1:] + ".java")).is_file())
 
+    def test_pdf_renderer_is_private_and_isolated(self):
+        manifest = ET.parse(ROOT / "app/src/main/AndroidManifest.xml")
+        services = manifest.getroot().findall("./application/service")
+        renderers = [service for service in services if service.get(ANDROID + "name") == ".PdfRenderService"]
+        self.assertEqual(len(renderers), 1)
+        self.assertEqual(renderers[0].get(ANDROID + "exported"), "false")
+        self.assertEqual(renderers[0].get(ANDROID + "isolatedProcess"), "true")
+        self.assertTrue(renderers[0].get(ANDROID + "process", "").startswith(":"))
+
     def test_resource_xml_is_well_formed(self):
         for path in (ROOT / "app/src/main/res").rglob("*.xml"):
             with self.subTest(path=path):

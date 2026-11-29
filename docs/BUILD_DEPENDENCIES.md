@@ -17,3 +17,5 @@
 - [JUnit 4](https://github.com/junit-team/junit4/blob/r4.13.2/LICENSE-junit.txt)
 - [AndroidX Test](https://github.com/android/android-test/blob/main/LICENSE)
 - [Fluent Emoji](../third_party/fluent-emoji/LICENSE)
+
+يُلزم [ملف التحقق](../gradle/verification-metadata.xml) Gradle ببصمات SHA‑256 للمكونات وبياناتها الوصفية. وُلّد الملف من مستودعات البناء المعرّفة ثم طوبقت ملفات الاعتماديات الخمسة المباشرة مع الملفات المنشورة في Google Maven وMaven Central. يتضمن الملف حزم AAPT2 الخاصة بـLinux وmacOS وWindows. نفّذنا بوابة البناء على Linux.
