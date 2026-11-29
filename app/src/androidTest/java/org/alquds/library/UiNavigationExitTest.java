@@ -74,16 +74,21 @@ public class UiNavigationExitTest {
     }
 
     @Test public void cancelAndConfirmedExitPreserveBooksPositionAndFavorites() throws Exception {
+        android.util.Log.i("AlQudsExitTest", "Preparing persistence fixture");
         Context context=instrumentation.getTargetContext();
         try(LocalPdfStore pdfs=new LocalPdfStore(context);CatalogDatabase catalog=new CatalogDatabase(context)) {
             Book book=catalog.search("").get(0);boolean originalFavorite=book.favorite;
+            android.util.Log.i("AlQudsExitTest", "Importing PDF fixture");
             LocalPdfStore.Document document=pdfs.importPdf(new ByteArrayInputStream(PdfFixtures.twoPages()),"اختبار سلامة الخروج.pdf");
             try {
+                android.util.Log.i("AlQudsExitTest", "Saving reading position and favorite");
                 pdfs.savePage(document.id,1);catalog.setFavorite(book.id,true);
+                android.util.Log.i("AlQudsExitTest", "Launching home");
                 try(ActivityScenario<HeritageHomeActivity> scenario=ActivityScenario.launch(HeritageHomeActivity.class)) {
                     screen(scenario,"مكتبة القدس الجديدة");
                     click("القائمة");click("الخروج من التطبيق");windowText("هل تريد الخروج؟");click("إلغاء");
                     screen(scenario,"مكتبة القدس الجديدة");
+                    android.util.Log.i("AlQudsExitTest", "Confirming exit");
                     click("القائمة");click("الخروج من التطبيق");windowText("هل تريد الخروج؟");click("خروج");
                     long deadline=SystemClock.uptimeMillis()+15000;
                     while(scenario.getState()!=androidx.lifecycle.Lifecycle.State.DESTROYED && SystemClock.uptimeMillis()<deadline) SystemClock.sleep(50);

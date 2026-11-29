@@ -7,7 +7,7 @@ else
     gradle_status=$?
 fi
 
-adb logcat -d -t 3500 -s AndroidRuntime ActivityManager TestRunner > android-device-failure.log || true
+adb logcat -b all -d -t 6500 > android-device-failure.log || true
 python3 - <<'PYTHON' || true
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -19,5 +19,5 @@ for report in Path('app/build/outputs/androidTest-results/connected').rglob('TES
             print(case.get('classname'), case.get('name'), flush=True)
             print(failure.text or failure.get('message'), flush=True)
 PYTHON
-tail -n 250 android-device-failure.log
+grep -E "AlQudsExitTest|Fatal signal|FATAL EXCEPTION|Abort message|DEBUG .*#[0-9]+|am_crash|am_kill|has died|TestRunner: (failed|started: cancelAndConfirmedExit)" android-device-failure.log | tail -n 120 || true
 exit "$gradle_status"
