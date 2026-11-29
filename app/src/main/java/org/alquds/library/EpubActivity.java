@@ -24,6 +24,7 @@ import android.widget.Toast;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
@@ -32,6 +33,8 @@ import java.util.concurrent.Future;
 
 public final class EpubActivity extends Activity {
     private static final int PICK_EPUB = 62;
+    private static final int EXPORT_STATE = 63;
+    private static final int IMPORT_STATE = 64;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private EpubLibrary library;
     private SharedPreferences settings;
@@ -72,6 +75,8 @@ public final class EpubActivity extends Activity {
                 status.setText(R.string.epub_unavailable_picker);
             }
         });
+        button(controls, getString(R.string.epub_export_state), () -> pickBackup(true));
+        button(controls, getString(R.string.epub_restore_state), () -> pickBackup(false));
         work(library::list, books -> {
             if (books.isEmpty()) status.setText(R.string.epub_empty);
             for (EpubLibrary.Entry document : books) {
@@ -89,10 +94,22 @@ public final class EpubActivity extends Activity {
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != PICK_EPUB || resultCode != RESULT_OK || data == null) return;
+        if (resultCode != RESULT_OK || data == null || requestCode != PICK_EPUB
+                && requestCode != EXPORT_STATE && requestCode != IMPORT_STATE) return;
         Uri uri = data.getData();
         if (uri == null || !"content".equals(uri.getScheme())) {
             status.setText(R.string.epub_error);
+            return;
+        }
+        if (requestCode == EXPORT_STATE) {
+            exportState(uri);
+            return;
+        }
+        if (requestCode == IMPORT_STATE) {
+            new AndalusianDialog(this).setTitle(R.string.epub_restore_state)
+                    .setMessage(R.string.epub_confirm_restore)
+                    .setPositiveButton(R.string.epub_restore_state, (dialog, button) -> restoreState(uri))
+                    .setNegativeButton(R.string.epub_close, null).show();
             return;
         }
         work(() -> {
@@ -106,6 +123,36 @@ public final class EpubActivity extends Activity {
                 return library.importBook(source, name);
             }
         }, id -> open(id, null));
+    }
+
+    private void pickBackup(boolean export) {
+        Intent picker = new Intent(export ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("application/json");
+        if (export) picker.putExtra(Intent.EXTRA_TITLE, "alquds-epub-state.json");
+        try {
+            startActivityForResult(picker, export ? EXPORT_STATE : IMPORT_STATE);
+        } catch (android.content.ActivityNotFoundException error) {
+            status.setText(R.string.epub_unavailable_picker);
+        }
+    }
+
+    private void exportState(Uri destination) {
+        work(() -> {
+            try (OutputStream stream = getContentResolver().openOutputStream(destination, "wt")) {
+                if (stream == null) throw new IOException("Missing backup destination");
+                library.exportState(stream);
+            }
+            return null;
+        }, ignored -> status.setText(R.string.epub_export_done), R.string.epub_backup_error);
+    }
+
+    private void restoreState(Uri source) {
+        work(() -> {
+            try (InputStream stream = getContentResolver().openInputStream(source)) {
+                if (stream == null) throw new IOException("Missing backup source");
+                return library.restoreState(stream);
+            }
+        }, matched -> status.setText(getString(R.string.epub_restore_done, matched)), R.string.epub_backup_error);
     }
 
     private void open(String id, EpubLibrary.Position restored) {
@@ -303,6 +350,10 @@ public final class EpubActivity extends Activity {
     }
 
     private <T> void work(Callable<T> task, java.util.function.Consumer<T> result) {
+        work(task, result, R.string.epub_error);
+    }
+
+    private <T> void work(Callable<T> task, java.util.function.Consumer<T> result, int failureMessage) {
         busy = true;
         status.setText(R.string.epub_loading);
         running = worker.submit(() -> {
@@ -318,7 +369,7 @@ public final class EpubActivity extends Activity {
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
                     busy = false;
-                    status.setText(R.string.epub_error);
+                    status.setText(failureMessage);
                 });
             }
         });
@@ -354,6 +405,9 @@ public final class EpubActivity extends Activity {
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         content.addView(status);
         setContentView(root);
+        View decor = getWindow().getDecorView();
+        int flags = decor.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        decor.setSystemUiVisibility(dark ? flags : flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         root.requestApplyInsets();
         return content;
     }

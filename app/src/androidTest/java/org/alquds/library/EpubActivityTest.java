@@ -37,6 +37,9 @@ public class EpubActivityTest {
             try {
                 try (ActivityScenario<EpubActivity> scenario = ActivityScenario.launch(EpubActivity.class)) {
                     await(scenario, context.getString(R.string.epub_empty));
+                    await(scenario, context.getString(R.string.epub_export_state));
+                    await(scenario, context.getString(R.string.epub_restore_state));
+                    capture("epub-state-shelf");
                     scenario.onActivity(activity -> activity.onActivityResult(62, Activity.RESULT_OK,
                             new Intent().setData(EpubFixtureProvider.URI)));
                     await(scenario, "قِرَاءَةٌ، عَرَبِيَّةٌ فِي القُدس.");

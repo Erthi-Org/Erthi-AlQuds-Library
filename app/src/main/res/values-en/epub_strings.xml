@@ -37,4 +37,10 @@
     <string name="epub_light">Light theme</string>
     <string name="epub_dark">Dark theme</string>
     <string name="epub_back">Back to EPUB books</string>
+    <string name="epub_export_state">Export EPUB reading state</string>
+    <string name="epub_restore_state">Restore EPUB reading state</string>
+    <string name="epub_confirm_restore">This updates reading positions and merges bookmarks for matching books on this device. The backup contains no book files.</string>
+    <string name="epub_export_done">EPUB reading state was saved to the file.</string>
+    <string name="epub_restore_done">Matching EPUB books restored: %1$d</string>
+    <string name="epub_backup_error">Could not export or restore reading state. Check the file and its format version.</string>
 </resources>

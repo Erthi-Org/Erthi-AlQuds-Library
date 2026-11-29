@@ -48,7 +48,7 @@ jobs:
             adb shell rm -f /data/local/tmp/alquds-restored-home.png
             adb shell rm -f /data/local/tmp/alquds-polished-favorites.png /data/local/tmp/alquds-polished-sources.png /data/local/tmp/alquds-polished-discover.png
             adb shell rm -f /data/local/tmp/alquds-polished-rarities.png
-            adb shell rm -f /data/local/tmp/alquds-epub-light.png /data/local/tmp/alquds-epub-dark.png
+            adb shell rm -f /data/local/tmp/alquds-epub-light.png /data/local/tmp/alquds-epub-dark.png /data/local/tmp/alquds-epub-state-shelf.png
             bash tests/run_device_suite.sh
             mkdir -p visual-review
             adb pull /data/local/tmp/alquds-stage11-light.png visual-review/stage11-light.png
@@ -62,6 +62,7 @@ jobs:
             adb pull /data/local/tmp/alquds-polished-rarities.png visual-review/rarities.png
             adb pull /data/local/tmp/alquds-epub-light.png visual-review/epub-light.png
             adb pull /data/local/tmp/alquds-epub-dark.png visual-review/epub-dark.png
+            adb pull /data/local/tmp/alquds-epub-state-shelf.png visual-review/epub-state-shelf.png
             python3 tests/run_process_restart.py
       - name: Upload device failure diagnostics
         if: failure()

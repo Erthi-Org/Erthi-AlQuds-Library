@@ -37,4 +37,10 @@
     <string name="epub_light">المظهر الفاتح</string>
     <string name="epub_dark">المظهر الداكن</string>
     <string name="epub_back">العودة إلى كتب EPUB</string>
+    <string name="epub_export_state">تصدير حالة قراءة EPUB</string>
+    <string name="epub_restore_state">استعادة حالة قراءة EPUB</string>
+    <string name="epub_confirm_restore">تُحدَّث مواضع القراءة وتُدمج العلامات للكتب المطابقة الموجودة على الجهاز. ملف النسخ لا يتضمن الكتب.</string>
+    <string name="epub_export_done">حُفظت حالة قراءة EPUB في الملف.</string>
+    <string name="epub_restore_done">عدد كتب EPUB المطابقة التي استُعيدت حالتها: %1$d</string>
+    <string name="epub_backup_error">تعذر تنفيذ النسخ أو الاستعادة. تأكد من سلامة الملف وتوافق إصداره.</string>
 </resources>

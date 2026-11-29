@@ -120,6 +120,93 @@ public class EpubLibraryTest {
                 + " searchMs=" + (searched - opened) / 1_000_000d);
     }
 
+    @Test public void exportsAndRestoresStateOnlyForMatchingBooks() throws Exception {
+        String restored = install(EpubFixtures.book(true));
+        String unaffected = install(EpubFixtures.book(false));
+        EpubLibrary.Position position = new EpubLibrary.Position(1, 12);
+        library.savePosition(restored, position);
+        library.addBookmark(restored, position);
+        java.io.ByteArrayOutputStream exported = new java.io.ByteArrayOutputStream();
+        library.exportState(exported);
+        library.delete(unaffected);
+        library.savePosition(restored, new EpubLibrary.Position(0, 0));
+        library.removeBookmark(restored, position);
+        EpubLibrary.Position local = new EpubLibrary.Position(0, 8);
+        library.addBookmark(restored, local);
+
+        byte[] bytes = exported.toByteArray();
+        assertFalse(new String(bytes, java.nio.charset.StandardCharsets.UTF_8).contains("مؤلف تجريبي"));
+        assertEquals(1, library.restoreState(new ByteArrayInputStream(bytes)));
+        assertEquals(1, library.restoreState(new ByteArrayInputStream(bytes)));
+        assertEquals(1, library.list().size());
+        assertEquals(12, library.entry(restored).offset);
+        assertEquals(1, library.entry(restored).chapter);
+        assertEquals(2, library.bookmarks(restored).size());
+    }
+
+    @Test public void rejectsBadIntegrityAndInvalidPositionWithoutChangingExistingBooks() throws Exception {
+        String first = install(EpubFixtures.book(true));
+        String second = install(EpubFixtures.book(false));
+        EpubLibrary.Position current = new EpubLibrary.Position(0, 3);
+        library.savePosition(first, current);
+        java.io.ByteArrayOutputStream invalidPosition = new java.io.ByteArrayOutputStream();
+        EpubBackup.write(java.util.Arrays.asList(
+                new EpubBackup.BookState(first, new EpubLibrary.Position(1, 10), java.util.Collections.emptyList()),
+                new EpubBackup.BookState(second, new EpubLibrary.Position(29, 0), java.util.Collections.emptyList())),
+                invalidPosition);
+        byte[] invalid = invalidPosition.toByteArray();
+        rejectRestore(invalid);
+        byte[] damaged = invalid.clone();
+        String doc = new String(damaged, java.nio.charset.StandardCharsets.UTF_8);
+        int checksumMarker = doc.indexOf("\"sha256\":\"") + 10;
+        assertTrue(checksumMarker >= 10);
+        damaged[checksumMarker] = damaged[checksumMarker] == '0' ? (byte) '1' : (byte) '0';
+        rejectRestore(damaged);
+        rejectRestore(java.util.Arrays.copyOf(invalid, invalid.length / 2));
+
+        java.io.ByteArrayOutputStream duplicate = new java.io.ByteArrayOutputStream();
+        EpubBackup.BookState record = new EpubBackup.BookState(first, current, java.util.Collections.emptyList());
+        EpubBackup.write(java.util.Arrays.asList(record, record), duplicate);
+        rejectRestore(duplicate.toByteArray());
+        assertEquals(0, library.entry(first).chapter);
+        assertEquals(3, library.entry(first).offset);
+        assertEquals(0, library.entry(second).offset);
+        assertTrue(library.bookmarks(first).isEmpty());
+    }
+
+    @Test public void rollsBackEarlierUpdatesWhenBookmarkMergeExceedsLimit() throws Exception {
+        String first = install(EpubFixtures.book(true));
+        Map<String, String> large = EpubFixtures.book(false);
+        large.put("OPS/chapters/one.xhtml", EpubFixtures.xhtml("<p>"
+                + new String(new char[260]).replace((char) 0, 'x') + "</p>"));
+        String second = install(large);
+        java.util.List<EpubLibrary.Position> full = new java.util.ArrayList<>();
+        EpubLibrary.Position initial = new EpubLibrary.Position(0, 0);
+        for (int offset = 0; offset < 128; offset++) full.add(new EpubLibrary.Position(0, offset));
+        java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+        EpubBackup.write(java.util.Collections.singletonList(new EpubBackup.BookState(second, initial, full)), bytes);
+        assertEquals(1, library.restoreState(new ByteArrayInputStream(bytes.toByteArray())));
+        bytes.reset();
+        EpubLibrary.Position incoming = new EpubLibrary.Position(0, 130);
+        EpubBackup.write(java.util.Arrays.asList(
+                new EpubBackup.BookState(first, new EpubLibrary.Position(1, 10), java.util.Collections.emptyList()),
+                new EpubBackup.BookState(second, incoming, java.util.Collections.singletonList(incoming))), bytes);
+        rejectRestore(bytes.toByteArray());
+        assertEquals(0, library.entry(first).chapter);
+        assertEquals(0, library.entry(first).offset);
+        assertEquals(0, library.entry(second).offset);
+        assertEquals(128, library.bookmarks(second).size());
+    }
+
+    private void rejectRestore(byte[] bytes) throws Exception {
+        try {
+            library.restoreState(new ByteArrayInputStream(bytes));
+            fail("Invalid EPUB backup was restored");
+        } catch (IOException expected) {
+            assertEquals(2, library.list().size());
+        }
+    }
+
     private String install(Map<String, String> entries) throws Exception {
         return library.importBook(new ByteArrayInputStream(EpubFixtures.archive(entries)), "test.epub");
     }

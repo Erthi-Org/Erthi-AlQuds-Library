@@ -10,6 +10,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
@@ -103,7 +104,8 @@ final class EpubLibrary extends SQLiteOpenHelper {
                 count++;
             }
             if (count >= MAX_BOOKS) throw new IOException("EPUB library book limit");
-            long allowed = Math.min(EpubBook.MAX_FILE_BYTES, MAX_LIBRARY_BYTES - used);
+            long available = Math.min(MAX_LIBRARY_BYTES - used, directory.getUsableSpace() - 16L * 1024 * 1024);
+            long allowed = Math.min(EpubBook.MAX_FILE_BYTES, available);
             if (allowed <= 0) throw new IOException("EPUB library limit");
             File pending = File.createTempFile("epub-", ".part", directory);
             try {
@@ -212,6 +214,11 @@ final class EpubLibrary extends SQLiteOpenHelper {
     }
 
     private void addBookmark(SQLiteDatabase database, String id, Position position) throws IOException {
+        try (Cursor existing = database.rawQuery(
+                "SELECT 1 FROM bookmarks WHERE book_id=? AND chapter=? AND offset=?",
+                new String[]{id, Integer.toString(position.chapter), Integer.toString(position.offset)})) {
+            if (existing.moveToFirst()) return;
+        }
         try (Cursor marks = database.rawQuery("SELECT COUNT(*) FROM bookmarks WHERE book_id=?", new String[]{id})) {
             if (marks.moveToFirst() && marks.getInt(0) >= 128) throw new IOException("EPUB bookmark limit");
         }
@@ -225,6 +232,62 @@ final class EpubLibrary extends SQLiteOpenHelper {
     void removeBookmark(String id, Position position) {
         getWritableDatabase().delete("bookmarks", "book_id=? AND chapter=? AND offset=?",
                 new String[]{id, Integer.toString(position.chapter), Integer.toString(position.offset)});
+    }
+
+    void exportState(OutputStream destination) throws IOException {
+        SQLiteDatabase database = getReadableDatabase();
+        List<EpubBackup.BookState> snapshot = new ArrayList<>();
+        database.beginTransaction();
+        try {
+            for (Entry book : list()) {
+                snapshot.add(new EpubBackup.BookState(book.id, new Position(book.chapter, book.offset),
+                        bookmarks(book.id)));
+            }
+            database.setTransactionSuccessful();
+        } finally {
+            database.endTransaction();
+        }
+        EpubBackup.write(snapshot, destination);
+    }
+
+    int restoreState(InputStream source) throws IOException {
+        List<EpubBackup.BookState> records = EpubBackup.read(source);
+        synchronized (LOCK) {
+            List<EpubBackup.BookState> matching = new ArrayList<>();
+            for (EpubBackup.BookState record : records) {
+                EpubBook.checkInterrupted();
+                File stored = file(record.id);
+                if (!stored.isFile()) continue;
+                try (Cursor row = getReadableDatabase().rawQuery("SELECT 1 FROM books WHERE id=?",
+                        new String[]{record.id})) {
+                    if (!row.moveToFirst()) continue;
+                }
+                EpubBook book = EpubBook.read(stored);
+                validatePosition(book, record.position);
+                for (Position mark : record.bookmarks) validatePosition(book, mark);
+                matching.add(record);
+            }
+            SQLiteDatabase database = getWritableDatabase();
+            database.beginTransaction();
+            try {
+                for (EpubBackup.BookState record : matching) {
+                    EpubBook.checkInterrupted();
+                    savePosition(record.id, record.position);
+                    for (Position mark : record.bookmarks) addBookmark(database, record.id, mark);
+                }
+                database.setTransactionSuccessful();
+            } finally {
+                database.endTransaction();
+            }
+            return matching.size();
+        }
+    }
+
+    private static void validatePosition(EpubBook book, Position position) throws IOException {
+        if (position.chapter >= book.chapters.size()
+                || position.offset > book.chapters.get(position.chapter).text.length()) {
+            throw new IOException("EPUB backup position outside book");
+        }
     }
 
     void delete(String id) throws IOException {
