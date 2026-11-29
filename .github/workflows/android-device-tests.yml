@@ -49,7 +49,23 @@ jobs:
             adb shell rm -f /data/local/tmp/alquds-local-pdf-page.png
             adb shell rm -f /data/local/tmp/alquds-restored-home.png
             adb shell rm -f /data/local/tmp/alquds-polished-favorites.png /data/local/tmp/alquds-polished-sources.png /data/local/tmp/alquds-polished-discover.png
-            gradle --no-daemon connectedDebugAndroidTest
+            if gradle --no-daemon connectedDebugAndroidTest; then
+              :
+            else
+              adb logcat -d -t 3500 -s AndroidRuntime ActivityManager TestRunner > android-device-failure.log || true
+              python3 - <<'PYTEST'
+            from pathlib import Path
+            import xml.etree.ElementTree as ET
+            for report in Path('app/build/outputs/androidTest-results/connected').rglob('TEST-*.xml'):
+                for case in ET.parse(report).iter('testcase'):
+                    failure = case.find('failure')
+                    if failure is not None:
+                        print(case.get('classname'), case.get('name'), flush=True)
+                        print(failure.text or failure.get('message'), flush=True)
+            PYTEST
+              tail -n 250 android-device-failure.log
+              exit 1
+            fi
             mkdir -p visual-review
             adb pull /data/local/tmp/alquds-stage11-light.png visual-review/stage11-light.png
             adb pull /data/local/tmp/alquds-stage11-dark.png visual-review/stage11-dark.png
@@ -59,6 +75,15 @@ jobs:
             adb pull /data/local/tmp/alquds-polished-sources.png visual-review/polished-sources.png
             adb pull /data/local/tmp/alquds-polished-discover.png visual-review/polished-discover.png
             python3 tests/run_process_restart.py
+      - name: Upload device failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlQuds-device-failure-api-${{ matrix.api }}
+          path: |
+            android-device-failure.log
+            app/build/outputs/androidTest-results/connected/
+          if-no-files-found: ignore
       - name: Upload visual review
         uses: actions/upload-artifact@v4
         with:
