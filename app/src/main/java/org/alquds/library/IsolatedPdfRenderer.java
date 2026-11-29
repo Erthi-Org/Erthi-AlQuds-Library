@@ -28,16 +28,21 @@ final class IsolatedPdfRenderer {
     private IsolatedPdfRenderer() {}
 
     static int pageCount(Context context, File file) throws IOException {
-        return request(context, file, PdfRenderService.INSPECT).getInt(PdfRenderService.RESULT);
+        return request(context, file, PdfRenderService.INSPECT, null).getInt(PdfRenderService.RESULT);
     }
 
     static Bitmap render(Context context, File file, int page) throws IOException {
-        Bitmap bitmap = request(context, file, page).getParcelable(PdfRenderService.RESULT);
+        Bitmap bitmap = request(context, file, page, null).getParcelable(PdfRenderService.RESULT);
         if (bitmap == null) throw new IOException("PDF renderer returned no image");
         return bitmap;
     }
 
-    private static Bundle request(Context context, File file, int page) throws IOException {
+    static PdfTextSearch search(Context context, File file, String query) throws IOException {
+        if (android.os.Build.VERSION.SDK_INT < 35) throw new IOException("PDF search needs Android 15");
+        return PdfTextSearch.from(request(context, file, PdfRenderService.SEARCH, query));
+    }
+
+    private static Bundle request(Context context, File file, int page, String query) throws IOException {
         synchronized (REQUEST_LOCK) {
             Context app = context.getApplicationContext();
             CountDownLatch connected = new CountDownLatch(1);
@@ -81,6 +86,7 @@ final class IsolatedPdfRenderer {
                     request.arg1 = page;
                     request.replyTo = callback;
                     request.getData().putParcelable(PdfRenderService.DESCRIPTOR, descriptor);
+                    if (query != null) request.getData().putString(PdfRenderService.QUERY, query);
                     new Messenger(binder).send(request);
                     if (!finished.await(RENDER_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
                         throw new IOException("PDF processing timed out");

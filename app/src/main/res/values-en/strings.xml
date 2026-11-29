@@ -12,4 +12,11 @@
     <string name="pdf_shelf_search">Search books on this device</string>
     <string name="pdf_shelf_no_matches">No matching books.</string>
     <string name="pdf_shelf_count">Local books: %1$d</string>
+    <string name="pdf_text_search">Search PDF text</string>
+    <string name="pdf_text_query">Enter search text</string>
+    <string name="pdf_text_scanning">Searching the text layer…</string>
+    <string name="pdf_text_partial">Partial PDF text results</string>
+    <string name="pdf_text_partial_empty">No matches were found within the bounded scan.</string>
+    <string name="pdf_text_absent">No searchable text was found on these pages. The PDF may be image-only.</string>
+    <string name="pdf_text_error">Could not search the text layer of this PDF.</string>
 </resources>

@@ -32,6 +32,7 @@ public final class LocalPdfActivity extends Activity {
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler handler = new Handler(Looper.getMainLooper());
     private LocalPdfStore store;
+    private java.util.concurrent.Future<?> pdfSearchTask;
     private LinearLayout content;
     private TextView status;
     private ImageView image;
@@ -78,6 +79,7 @@ public final class LocalPdfActivity extends Activity {
     }
 
     private void screen(String title) {
+        if (pdfSearchTask != null) pdfSearchTask.cancel(true);
         if (image != null) image.setImageDrawable(null);
         if (displayed != null) { displayed.recycle(); displayed = null; }
         image = null;
@@ -217,6 +219,9 @@ public final class LocalPdfActivity extends Activity {
                     button("الصفحة السابقة", () -> { if (page > 0) render(page - 1); }).setEnabled(page > 0);
                     button("الصفحة التالية", () -> { if (page + 1 < pages) render(page + 1); }).setEnabled(page + 1 < pages);
                     button("انتقل إلى صفحة", this::jump);
+                    if (android.os.Build.VERSION.SDK_INT >= 35) {
+                        button(getString(R.string.pdf_text_search), this::searchText);
+                    }
                     image = new ImageView(this); image.setAdjustViewBounds(true);
                     content.addView(image, new LinearLayout.LayoutParams(-1, -2));
                     content.addView(text("الصفحة صورة؛ لا تتوفر قراءة نص PDF بقارئ الشاشة في هذا الإصدار.", 14));
@@ -298,6 +303,59 @@ public final class LocalPdfActivity extends Activity {
         dialog.show();
     }
 
+    private void searchText() {
+        EditText query = new EditText(this);
+        query.setSingleLine(true);
+        query.setHint(R.string.pdf_text_query);
+        query.setContentDescription(getString(R.string.pdf_text_query));
+        query.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(120)});
+        HeritagePalette.styleInput(query, dark);
+        new AndalusianDialog(this).setTitle(R.string.pdf_text_search).setView(query)
+                .setNegativeButton(R.string.pdf_bookmark_close, null)
+                .setPositiveButton(R.string.epub_find, (dialog, which) -> {
+                    String entered = query.getText().toString();
+                    if (ReadingText.normalize(entered).isEmpty()) return;
+                    searchText(entered);
+                }).show();
+    }
+
+    private void searchText(String query) {
+        String id = documentId;
+        int request = generation;
+        busy = true;
+        status.setText(R.string.pdf_text_scanning);
+        pdfSearchTask = worker.submit(() -> {
+            try {
+                PdfTextSearch results = IsolatedPdfRenderer.search(this, store.file(id), query);
+                handler.post(() -> {
+                    if (isDestroyed() || request != generation) return;
+                    busy = false;
+                    status.setText("الصفحة " + (page + 1) + " من " + pages);
+                    showSearchResults(results);
+                });
+            } catch (IOException | RuntimeException error) {
+                failure(request, getString(R.string.pdf_text_error));
+            }
+        });
+    }
+
+    private void showSearchResults(PdfTextSearch results) {
+        AndalusianDialog dialog = new AndalusianDialog(this);
+        dialog.setTitle(results.partial ? R.string.pdf_text_partial : R.string.epub_results);
+        if (results.pages.length == 0) {
+            dialog.setMessage(results.partial ? R.string.pdf_text_partial_empty
+                    : results.hasText ? R.string.epub_no_matches : R.string.pdf_text_absent);
+        } else {
+            String[] options = new String[results.pages.length];
+            for (int index = 0; index < options.length; index++) {
+                options[index] = getString(R.string.pdf_bookmark_page, results.pages[index] + 1)
+                        + "\n" + results.snippets.get(index);
+            }
+            dialog.setItems(options, (window, index) -> open(documentId, results.pages[index]));
+        }
+        dialog.setNegativeButton(R.string.pdf_bookmark_close, null).show();
+    }
+
     private void jump() {
         EditText input = new EditText(this);
         input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
@@ -340,6 +398,7 @@ public final class LocalPdfActivity extends Activity {
 
     @Override protected void onDestroy() {
         generation++;
+        if (pdfSearchTask != null) pdfSearchTask.cancel(true);
         if (image != null) image.setImageDrawable(null);
         if (displayed != null) displayed.recycle();
         worker.execute(() -> store.close()); worker.shutdown();

@@ -41,9 +41,9 @@ jobs:
           test -f app/src/main/java/org/alquds/library/MainActivity.java
           grep -q 'android.permission.INTERNET' app/src/main/AndroidManifest.xml
       - name: Build and unit test
-        run: ./gradlew --no-daemon clean testDebugUnitTest assembleDebug assembleDebugAndroidTest generateDebugSbom
+        run: bash tests/run_gradle_with_retry.sh --no-daemon clean testDebugUnitTest assembleDebug assembleDebugAndroidTest generateDebugSbom
       - name: Run lint
-        run: ./gradlew --no-daemon lintDebug
+        run: bash tests/run_gradle_with_retry.sh --no-daemon lintDebug
       - name: Generate APK checksum
         working-directory: app/build/outputs/apk/debug
         run: sha256sum *.apk > SHA256SUMS

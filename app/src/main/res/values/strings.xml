@@ -13,4 +13,11 @@
     <string name="pdf_shelf_search">ابحث في كتبك على هذا الجهاز</string>
     <string name="pdf_shelf_no_matches">لا توجد كتب مطابقة.</string>
     <string name="pdf_shelf_count">الكتب المحلية: %1$d</string>
+    <string name="pdf_text_search">البحث في نص PDF</string>
+    <string name="pdf_text_query">أدخل نص البحث</string>
+    <string name="pdf_text_scanning">جارٍ فحص طبقة النص…</string>
+    <string name="pdf_text_partial">نتائج جزئية من نص PDF</string>
+    <string name="pdf_text_partial_empty">لا توجد نتائج في الصفحات التي فُحصت ضمن الحدود.</string>
+    <string name="pdf_text_absent">لا توجد طبقة نص قابلة للبحث في الصفحات المفحوصة. قد يكون الملف مصورًا.</string>
+    <string name="pdf_text_error">تعذر البحث في طبقة النص لهذا الملف.</string>
 </resources>

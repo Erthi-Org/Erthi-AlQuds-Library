@@ -49,6 +49,7 @@ jobs:
             adb shell rm -f /data/local/tmp/alquds-polished-favorites.png /data/local/tmp/alquds-polished-sources.png /data/local/tmp/alquds-polished-discover.png
             adb shell rm -f /data/local/tmp/alquds-polished-rarities.png
             adb shell rm -f /data/local/tmp/alquds-epub-light.png /data/local/tmp/alquds-epub-dark.png /data/local/tmp/alquds-epub-state-shelf.png
+            adb shell rm -f /data/local/tmp/alquds-pdf-text-search.png
             bash tests/run_device_suite.sh
             mkdir -p visual-review
             adb pull /data/local/tmp/alquds-stage11-light.png visual-review/stage11-light.png
@@ -63,6 +64,7 @@ jobs:
             adb pull /data/local/tmp/alquds-epub-light.png visual-review/epub-light.png
             adb pull /data/local/tmp/alquds-epub-dark.png visual-review/epub-dark.png
             adb pull /data/local/tmp/alquds-epub-state-shelf.png visual-review/epub-state-shelf.png
+            if [ "${{ matrix.api }}" = 35 ]; then adb pull /data/local/tmp/alquds-pdf-text-search.png visual-review/pdf-text-search.png; fi
             python3 tests/run_process_restart.py
       - name: Upload device failure diagnostics
         if: failure()
@@ -125,8 +127,8 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "$ALQUDS_BASELINE_COMMIT"
           git worktree add --detach "$RUNNER_TEMP/alquds-baseline" "$ALQUDS_BASELINE_COMMIT"
-          ./gradlew --no-daemon -p "$RUNNER_TEMP/alquds-baseline" assembleDebug assembleDebugAndroidTest
-          ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest
+          bash tests/run_gradle_with_retry.sh --no-daemon -p "$RUNNER_TEMP/alquds-baseline" assembleDebug assembleDebugAndroidTest
+          bash tests/run_gradle_with_retry.sh --no-daemon assembleDebug assembleDebugAndroidTest
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
