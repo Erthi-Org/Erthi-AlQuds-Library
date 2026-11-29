@@ -49,23 +49,7 @@ jobs:
             adb shell rm -f /data/local/tmp/alquds-local-pdf-page.png
             adb shell rm -f /data/local/tmp/alquds-restored-home.png
             adb shell rm -f /data/local/tmp/alquds-polished-favorites.png /data/local/tmp/alquds-polished-sources.png /data/local/tmp/alquds-polished-discover.png
-            if gradle --no-daemon connectedDebugAndroidTest; then
-              :
-            else
-              adb logcat -d -t 3500 -s AndroidRuntime ActivityManager TestRunner > android-device-failure.log || true
-              python3 - <<'PYTEST'
-            from pathlib import Path
-            import xml.etree.ElementTree as ET
-            for report in Path('app/build/outputs/androidTest-results/connected').rglob('TEST-*.xml'):
-                for case in ET.parse(report).iter('testcase'):
-                    failure = case.find('failure')
-                    if failure is not None:
-                        print(case.get('classname'), case.get('name'), flush=True)
-                        print(failure.text or failure.get('message'), flush=True)
-            PYTEST
-              tail -n 250 android-device-failure.log
-              exit 1
-            fi
+            bash tests/run_device_suite.sh
             mkdir -p visual-review
             adb pull /data/local/tmp/alquds-stage11-light.png visual-review/stage11-light.png
             adb pull /data/local/tmp/alquds-stage11-dark.png visual-review/stage11-dark.png
