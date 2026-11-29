@@ -96,7 +96,7 @@ public class HeritageHomeActivity extends Activity {
             if(index==0) startActivity(new Intent(this,LocalPdfActivity.class));
             else if(index==1) startActivity(new Intent(this,MainActivity.class));
             else if(index==2){libraryView.screen=Screen.SOURCES;libraryView.invalidate();}
-            else if(index==4) confirmExit();
+            else if(index==4) libraryView.post(HeritageHomeActivity.this::confirmExit);
             else new AndalusianDialog(this).setTitle("إرثي").setMessage("علمٌ نافع، وأثرٌ باقٍ\nمكتبة القدس الجديدة").setPositiveButton("الموقع",(d,w)->openUrl("https://erthi.org")).setNegativeButton("إغلاق",null).show();
         }).setNegativeButton("إغلاق",null).show();
     }
@@ -309,10 +309,7 @@ public class HeritageHomeActivity extends Activity {
                 post(() -> {
                     if (!hasWindowFocus()) return;
                     invalidate();
-                    AccessibilityEvent event = AccessibilityEvent.obtain(
-                            AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
-                    event.setContentChangeTypes(AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE);
-                    sendAccessibilityEventUnchecked(event);
+                    sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
                 });
             }
         }
