@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
-set -eu
+set -euo pipefail
 
-if ./gradlew --no-daemon connectedDebugAndroidTest; then
-    exit 0
-else
-    gradle_status=$?
-fi
+gradle_log=$(mktemp)
+trap 'rm -f "$gradle_log"' EXIT
+for attempt in 1 2 3; do
+    if ./gradlew --no-daemon connectedDebugAndroidTest 2>&1 | tee "$gradle_log"; then
+        exit 0
+    else
+        gradle_status=$?
+    fi
+    if [[ "$attempt" -eq 3 ]] || ! grep -Fq 'Received status code 429' "$gradle_log"; then
+        break
+    fi
+    sleep "$((15 * attempt))"
+done
 
 adb logcat -b all -d -t 6500 > android-device-failure.log || true
 python3 - <<'PYTHON' || true
