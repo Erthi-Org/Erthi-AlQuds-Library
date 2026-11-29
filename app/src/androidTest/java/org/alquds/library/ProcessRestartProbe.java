@@ -45,6 +45,16 @@ public class ProcessRestartProbe {
     }
 
     @Test public void verify() throws Exception {
+        verifyPersistence(true);
+    }
+
+    @Test public void verifyUpgrade() throws Exception {
+        int version = context().getPackageManager().getPackageInfo(context().getPackageName(), 0).versionCode;
+        assertTrue("Installed app must be newer than the prepared 1.6.1 package", version > 19);
+        verifyPersistence(false);
+    }
+
+    private void verifyPersistence(boolean hadBookmarks) throws Exception {
         SharedPreferences settings = context().getSharedPreferences("library", Context.MODE_PRIVATE);
         SharedPreferences marker = context().getSharedPreferences("process-restart-probe", Context.MODE_PRIVATE);
         assertTrue("Prepare must run in a previous process", marker.getBoolean("ready", false));
@@ -54,7 +64,13 @@ public class ProcessRestartProbe {
             try (LocalPdfStore store = new LocalPdfStore(context())) {
                 LocalPdfStore.Document document = store.get(marker.getString("pdf", null));
                 assertEquals(2, document.pages); assertEquals(1, document.lastPage);
-                assertEquals(java.util.Arrays.asList(0, 1), store.bookmarks(document.id));
+                if (hadBookmarks) {
+                    assertEquals(java.util.Arrays.asList(0, 1), store.bookmarks(document.id));
+                } else {
+                    assertTrue(store.bookmarks(document.id).isEmpty());
+                    store.setBookmark(document.id, 1, true);
+                    assertEquals(java.util.Collections.singletonList(1), store.bookmarks(document.id));
+                }
                 assertEquals(2, IsolatedPdfRenderer.pageCount(context(), store.file(document.id)));
             }
             try (CatalogDatabase database = new CatalogDatabase(context())) {
